@@ -7,7 +7,8 @@ export {
   registerAiSettingsLoader,
   type ParsedEnv,
   type AiRuntimeConfig,
-  type AiSettingsOverrides
+  type AiSettingsOverrides,
+  type PronunciationProviderPreference
 } from './env';
 export {
   AiError,
@@ -43,3 +44,16 @@ export {
   type GenerateStructuredOptions,
   type GenerateStructuredResult
 } from './llm';
+export {
+  assessPronunciation,
+  resolvePronunciationProvider,
+  OpenRouterAudioPronunciationProvider,
+  AzureSpeechPronunciationProvider,
+  PronunciationResultSchema,
+  MispronouncedWordSchema,
+  scoreToIeltsBand,
+  type PronunciationProvider,
+  type PronunciationResult,
+  type PronunciationAssessOptions,
+  type MispronouncedWord
+} from './pronunciation';

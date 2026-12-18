@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { PronunciationResult } from '@/lib/ai/pronunciation/types';
 
 export const IeltsTestModeSchema = z.enum(['full', 'part1', 'part2', 'part3']);
 export type IeltsTestMode = z.infer<typeof IeltsTestModeSchema>;
@@ -108,6 +109,7 @@ export interface IeltsStoredEvaluation extends IeltsReport {
     avgWordsPerTurn: number;
     part2DurationSec: number;
   };
+  pronunciationAssessment?: PronunciationResult;
 }
 
 export interface IeltsSessionConfigStored {

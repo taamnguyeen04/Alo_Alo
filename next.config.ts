@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     ]
   },
   transpilePackages: ['geist'],
+  serverExternalPackages: ['microsoft-cognitiveservices-speech-sdk'],
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production'
   }

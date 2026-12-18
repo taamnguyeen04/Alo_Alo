@@ -18,7 +18,7 @@
 | 7 | IELTS Room | ✅ Xong | 2026-12-18 |
 | 8 | Lịch sử, tiến bộ, từ vựng | ✅ Xong | 2026-12-18 |
 | 9 | Hoàn thiện | ✅ Xong | 2026-12-18 |
-| 10 | (tuỳ chọn) Chấm phát âm | ⬜ Chưa | |
+| 10 | (tuỳ chọn) Chấm phát âm | ✅ Xong | 2026-12-18 |
 | 11 | (tuỳ chọn) Tauri | ⬜ Chưa | |
 
 Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
@@ -149,6 +149,19 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Vào `/dashboard/settings/ai` bấm `Test Voice`, vào `/dashboard/settings/voice` bấm `Calibrate (5s)`.
   - Thử nói chuyện ở Chill Room (mở `Float PiP`), Interview Room (`Repeat`/`Hint`/`Skip`), và IELTS Room (`Part 2` prep + long-turn).
 
+### GĐ 10 — Chấm phát âm chuyên sâu (2026-12-18)
+- Đã làm:
+  - Xây interface `PronunciationProvider` + Zod schema `PronunciationResultSchema` (`src/lib/ai/pronunciation/types.ts`) cùng 2 provider server-only:
+    - `OpenRouterAudioPronunciationProvider` (`openrouter-audio.ts`): gửi WAV `input_audio` base64 + transcript tới model omni miễn phí mặc định `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (\$0), chấm từ sai, âm cuối, trọng âm, ngữ điệu.
+    - `AzureSpeechPronunciationProvider` (`azure-speech.ts`): cài `microsoft-cognitiveservices-speech-sdk@1.53.0` (`serverExternalPackages` trong `next.config.ts`), hỗ trợ chế độ **unscripted** (IELTS Part 2) và **scripted** (`en-US`, IPA phonemes + prosody) khi cấu hình `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION`.
+  - Mở rộng `/api/ai/models?kind=audio`, `/api/ai/health` (`azureSpeechConfigured`), `POST /api/voice/pronunciation` (nhận WAV trực tiếp cho Voice Lab hoặc `{ sessionId }` chấm lại báo cáo IELTS).
+  - Tích hợp chấm phát âm vào `/api/rooms/ielts/evaluate` (tự chọn WAV lượt nói dài nhất ưu tiên Part 2, nâng `criteria.pronunciation.confidence` từ `low` lên `medium`/`high`, tính lại `overallBand` qua `applyPronunciationToIeltsReport`, tự dọn WAV tạm nếu `recordings.keep = false`).
+  - Bổ sung tab **Pronunciation** trong `IeltsReportView` (và `History Detail`): highlight các từ phát âm sai, bấm vào từng từ nghe phát âm chuẩn qua TTS (cache đĩa), hiển thị điểm Accuracy/Fluency/Prosody + Ending Sounds / Word Stress / Intonation; thêm mục **Pronunciation Assessment** ở **Settings → Models & Voice** và nút **Assess Pronunciation** ở **Voice Lab**.
+  - Viết 5 unit tests mới (`src/lib/ai/__tests__/pronunciation.test.ts` — tổng 10 files / 27 tests pass), xác minh `typecheck`, `lint` (0 errors, chỉ còn 9 warnings gốc của template), `test`, `build` (43 routes), và kiểm thử live trên trình duyệt (0 lỗi console, 0 HTTP error).
+- Cách test thủ công:
+  - Vào `/dashboard/dev/voice-lab` → tab `Manual STT / TTS / Stream` → ghi âm 1 câu tiếng Anh → bấm **Assess Pronunciation** → bấm vào các từ được highlight để nghe phát âm chuẩn.
+  - Làm 1 bài IELTS `Part 2 Cue Card Drill` → mở tab **Pronunciation** trong báo cáo kết quả.
+
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)
 - Đã làm: …
@@ -165,3 +178,4 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 | Eval (chấm điểm) | `nvidia/nemotron-3-ultra-550b-a55b:free` | \$0, 550B MoE, nhận xét tiếng Việt chặt chẽ |
 | STT | `fish-audio/transcribe-2-pro:free` | \$0, hỗ trợ `verbose_json` word timestamps |
 | TTS + voice | `fish-audio/s3-pro:free` / `alloy` | \$0, trả MP3 trực tiếp (~540ms) |
+| Pronunciation (Audio) | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | \$0, nhận WAV `input_audio` (hoặc tự chuyển sang Azure Speech nếu cấu hình key) |

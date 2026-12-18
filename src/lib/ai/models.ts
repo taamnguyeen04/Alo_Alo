@@ -2,7 +2,7 @@ import 'server-only';
 import { mapOpenRouterError } from './errors';
 import { getOpenRouterHeaders, OPENROUTER_BASE_URL } from './openrouter';
 
-export type ModelKind = 'chat' | 'stt' | 'tts';
+export type ModelKind = 'chat' | 'stt' | 'tts' | 'audio';
 
 export interface NormalizedModel {
   id: string;
@@ -52,6 +52,11 @@ export function normalizeModelList(raw: RawOpenRouterModel[], kind: ModelKind): 
         const inputs = m.architecture?.input_modalities ?? ['text'];
         const outputs = m.architecture?.output_modalities ?? ['text'];
         return inputs.includes('text') && outputs.includes('text');
+      }
+      if (kind === 'audio') {
+        const inputs = m.architecture?.input_modalities ?? [];
+        const outputs = m.architecture?.output_modalities ?? [];
+        return inputs.includes('audio') && outputs.includes('text');
       }
       return true;
     })

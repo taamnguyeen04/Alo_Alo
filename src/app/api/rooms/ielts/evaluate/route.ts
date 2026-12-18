@@ -1,6 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { calculateOverallBand } from '@/features/ielts/band';
+import { applyPronunciationToIeltsReport } from '@/features/ielts/band';
 import { buildIeltsEvaluatorPrompt } from '@/features/ielts/prompts';
 import {
   IeltsReportSchema,
@@ -9,7 +11,13 @@ import {
 } from '@/features/ielts/schemas';
 import { getProfileMarkdown } from '@/features/profile/api/data';
 import { getSettings } from '@/features/settings/api/data';
-import { aiErrorResponse, AiError, generateStructured } from '@/lib/ai';
+import {
+  aiErrorResponse,
+  AiError,
+  assessPronunciation,
+  generateStructured,
+  type PronunciationResult
+} from '@/lib/ai';
 import { getDb, schema } from '@/lib/db/client';
 import { addDailyUsage } from '@/lib/usage';
 
@@ -18,6 +26,26 @@ export const runtime = 'nodejs';
 const EvaluateRequestSchema = z.object({
   sessionId: z.string().min(1)
 });
+
+function formatPronunciationSummary(p: PronunciationResult): string {
+  const lines = [
+    `Provider: ${p.provider} (${p.model}, confidence=${p.confidence})`,
+    `Overall: ${p.overallScore}/100, Accuracy: ${p.accuracyScore}/100, Fluency: ${p.fluencyScore}/100${p.prosodyScore !== undefined ? `, Prosody: ${p.prosodyScore}/100` : ''}, Suggested IELTS Band: ${p.suggestedBand}`,
+    `Summary: ${p.summary}`
+  ];
+  if (p.mispronouncedWords.length > 0) {
+    lines.push(
+      `Flagged words: ${p.mispronouncedWords
+        .slice(0, 10)
+        .map((w) => `${w.word} (${w.issue})`)
+        .join('; ')}`
+    );
+  }
+  if (p.endingSounds.length > 0) lines.push(`Ending sounds: ${p.endingSounds.join('; ')}`);
+  if (p.wordStress.length > 0) lines.push(`Word stress: ${p.wordStress.join('; ')}`);
+  if (p.intonationNotes.length > 0) lines.push(`Intonation: ${p.intonationNotes.join('; ')}`);
+  return lines.join('\n');
+}
 
 export async function POST(request: Request) {
   try {
@@ -80,6 +108,34 @@ export async function POST(request: Request) {
     const feedbackLanguage = stored?.testConfig.feedbackLanguage ?? settings['feedback.language'];
     const profile = getProfileMarkdown();
 
+    // Run acoustic Pronunciation Assessment on the best available WAV (prefer Part 2 long-turn).
+    let pronunciationAssessment: PronunciationResult | null = null;
+    if (settings['pronunciation.provider'] !== 'off') {
+      const audioTurns = userTurns.filter((t) => Boolean(t.audioPath));
+      const p2AudioTurns = audioTurns.filter((t) => t.part === 'p2');
+      const pool = p2AudioTurns.length > 0 ? p2AudioTurns : audioTurns;
+      const bestTurn = pool.toSorted(
+        (a, b) => (b.metrics?.speechMs ?? b.text.length) - (a.metrics?.speechMs ?? a.text.length)
+      )[0];
+
+      if (bestTurn?.audioPath) {
+        const wavPath = path.join(process.cwd(), 'data', bestTurn.audioPath);
+        if (fs.existsSync(/* turbopackIgnore: true */ wavPath)) {
+          try {
+            const wavBuffer = fs.readFileSync(/* turbopackIgnore: true */ wavPath);
+            pronunciationAssessment = await assessPronunciation(wavBuffer, {
+              referenceText: bestTurn.text,
+              feedbackLanguage,
+              unscripted: bestTurn.part === 'p2'
+            });
+          } catch {
+            // Non-fatal: fall back to transcript-only pronunciation estimation.
+            pronunciationAssessment = null;
+          }
+        }
+      }
+    }
+
     const { system, prompt } = buildIeltsEvaluatorPrompt({
       feedbackLanguage,
       profile,
@@ -88,7 +144,10 @@ export async function POST(request: Request) {
         stored?.script.part1Topics[0]?.questions[0] ?? 'Tell me about your work or studies.',
       part2CueCardTitle:
         stored?.script.part23.cueCard.title ?? 'Describe a useful skill you learned.',
-      objectiveMetrics
+      objectiveMetrics,
+      pronunciationSummary: pronunciationAssessment
+        ? formatPronunciationSummary(pronunciationAssessment)
+        : undefined
     });
 
     const generated = await generateStructured({
@@ -99,22 +158,16 @@ export async function POST(request: Request) {
       maxOutputTokens: 3400
     });
 
-    const report = generated.data;
-    // Enforce cautious low-confidence flag on transcript-only pronunciation estimation
-    report.criteria.pronunciation.confidence = 'low';
-
-    // Always compute overall band deterministically in band.ts (never rely on LLM math)
-    const overallBand = calculateOverallBand({
-      fluencyCoherence: report.criteria.fluencyCoherence.band,
-      lexicalResource: report.criteria.lexicalResource.band,
-      grammaticalRangeAccuracy: report.criteria.grammaticalRangeAccuracy.band,
-      pronunciation: report.criteria.pronunciation.band
-    });
+    const { report, overallBand } = applyPronunciationToIeltsReport(
+      generated.data,
+      pronunciationAssessment
+    );
 
     const storedEval: IeltsStoredEvaluation = {
       ...report,
       overallBand,
-      objectiveMetrics
+      objectiveMetrics,
+      ...(pronunciationAssessment ? { pronunciationAssessment } : {})
     };
 
     const now = new Date();
@@ -148,6 +201,18 @@ export async function POST(request: Request) {
       }
     }
 
+    // If user disabled local WAV retention, clean up temporary IELTS WAV files after assessment.
+    if (!settings['recordings.keep'] && /^[a-z0-9-]+$/i.test(sessionId)) {
+      const sessionAudioDir = path.join(process.cwd(), 'data', 'recordings', sessionId);
+      if (fs.existsSync(/* turbopackIgnore: true */ sessionAudioDir)) {
+        fs.rmSync(/* turbopackIgnore: true */ sessionAudioDir, { recursive: true, force: true });
+      }
+      await db
+        .update(schema.turns)
+        .set({ audioPath: null })
+        .where(eq(schema.turns.sessionId, sessionId));
+    }
+
     await db
       .update(schema.sessions)
       .set({
@@ -156,8 +221,9 @@ export async function POST(request: Request) {
       })
       .where(eq(schema.sessions.id, sessionId));
 
-    if (generated.costUsd > 0) {
-      await addDailyUsage({ room: 'ielts', costUsd: generated.costUsd });
+    const totalCost = generated.costUsd + (pronunciationAssessment?.costUsd ?? 0);
+    if (totalCost > 0) {
+      await addDailyUsage({ room: 'ielts', costUsd: totalCost });
     }
 
     return Response.json({

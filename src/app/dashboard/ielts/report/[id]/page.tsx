@@ -50,7 +50,10 @@ export default async function IeltsReportPage(props: PageProps) {
       totalLongPauses: 0,
       avgWordsPerTurn: 0,
       part2DurationSec: 0
-    }
+    },
+    ...(rawData.pronunciationAssessment
+      ? { pronunciationAssessment: rawData.pronunciationAssessment }
+      : {})
   };
 
   return (
@@ -58,7 +61,7 @@ export default async function IeltsReportPage(props: PageProps) {
       pageTitle={`IELTS Report: ${session.title || 'Speaking Mock'}`}
       pageDescription='AI-estimated band breakdown across Fluency, Lexical Resource, Grammar and Pronunciation.'
     >
-      <IeltsReportView report={report} />
+      <IeltsReportView report={report} sessionId={id} />
     </PageContainer>
   );
 }

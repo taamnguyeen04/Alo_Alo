@@ -9,6 +9,12 @@ export const EnvSchema = z.object({
   OPENROUTER_STT_MODEL: z.string().trim().default('fish-audio/transcribe-2-pro:free'),
   OPENROUTER_TTS_MODEL: z.string().trim().default('fish-audio/s3-pro:free'),
   OPENROUTER_TTS_VOICE: z.string().trim().default('alloy'),
+  OPENROUTER_PRONUNCIATION_MODEL: z
+    .string()
+    .trim()
+    .default('nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'),
+  AZURE_SPEECH_KEY: z.string().trim().optional(),
+  AZURE_SPEECH_REGION: z.string().trim().optional(),
   DATABASE_URL: z.string().trim().default('file:./data/alo.db'),
   APP_DAILY_LIMIT_MINUTES: z.coerce.number().int().positive().default(60),
   APP_KEEP_RECORDINGS: z
@@ -19,12 +25,18 @@ export const EnvSchema = z.object({
 
 export type ParsedEnv = z.infer<typeof EnvSchema>;
 
+export type PronunciationProviderPreference = 'auto' | 'openrouter' | 'azure' | 'off';
+
 export interface AiRuntimeConfig {
   apiKey: string;
   chatModel: string;
   evalModel: string;
   sttModel: string;
   ttsModel: string;
+  pronunciationModel: string;
+  pronunciationProvider: PronunciationProviderPreference;
+  azureSpeechKey?: string;
+  azureSpeechRegion?: string;
   ttsVoice: string;
   ttsSpeed: number;
   dailyLimitMinutes: number;
@@ -36,6 +48,8 @@ export interface AiSettingsOverrides {
   evalModel?: string;
   sttModel?: string;
   ttsModel?: string;
+  pronunciationModel?: string;
+  pronunciationProvider?: PronunciationProviderPreference;
   ttsVoice?: string;
   ttsSpeed?: number;
   dailyLimitMinutes?: number;
@@ -59,6 +73,9 @@ export function parseEnv(source: Record<string, string | undefined> = process.en
     OPENROUTER_STT_MODEL: source.OPENROUTER_STT_MODEL || undefined,
     OPENROUTER_TTS_MODEL: source.OPENROUTER_TTS_MODEL || undefined,
     OPENROUTER_TTS_VOICE: source.OPENROUTER_TTS_VOICE || undefined,
+    OPENROUTER_PRONUNCIATION_MODEL: source.OPENROUTER_PRONUNCIATION_MODEL || undefined,
+    AZURE_SPEECH_KEY: source.AZURE_SPEECH_KEY || undefined,
+    AZURE_SPEECH_REGION: source.AZURE_SPEECH_REGION || undefined,
     DATABASE_URL: source.DATABASE_URL || undefined,
     APP_DAILY_LIMIT_MINUTES: source.APP_DAILY_LIMIT_MINUTES || undefined,
     APP_KEEP_RECORDINGS: source.APP_KEEP_RECORDINGS || undefined
@@ -101,6 +118,10 @@ export async function getAiConfig(): Promise<AiRuntimeConfig> {
     evalModel: overrides?.evalModel || env.OPENROUTER_EVAL_MODEL || chatModel,
     sttModel: overrides?.sttModel || env.OPENROUTER_STT_MODEL,
     ttsModel: overrides?.ttsModel || env.OPENROUTER_TTS_MODEL,
+    pronunciationModel: overrides?.pronunciationModel || env.OPENROUTER_PRONUNCIATION_MODEL,
+    pronunciationProvider: overrides?.pronunciationProvider ?? 'auto',
+    azureSpeechKey: env.AZURE_SPEECH_KEY,
+    azureSpeechRegion: env.AZURE_SPEECH_REGION,
     ttsVoice: overrides?.ttsVoice || env.OPENROUTER_TTS_VOICE,
     ttsSpeed: overrides?.ttsSpeed ?? 1.0,
     dailyLimitMinutes: overrides?.dailyLimitMinutes ?? env.APP_DAILY_LIMIT_MINUTES,

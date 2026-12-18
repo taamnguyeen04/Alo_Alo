@@ -87,7 +87,10 @@ export default async function HistoryDetailPage(props: PageProps) {
           totalLongPauses: 0,
           avgWordsPerTurn: 0,
           part2DurationSec: 0
-        }
+        },
+        ...(raw.pronunciationAssessment
+          ? { pronunciationAssessment: raw.pronunciationAssessment }
+          : {})
       };
     }
   }

@@ -18,12 +18,15 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { PronunciationPanel } from '@/features/ielts/components/pronunciation-panel';
 import { audioBlobToWav16k } from '@/features/voice/lib/wav';
+import type { PronunciationResult } from '@/lib/ai/pronunciation/types';
 import { EchoConversationTab } from './echo-conversation-tab';
 
 interface HealthData {
   ok: boolean;
   ms: number;
+  azureSpeechConfigured?: boolean;
   key: {
     limit: number | null;
     limitRemaining: number | null;
@@ -36,6 +39,8 @@ interface HealthData {
     stt: string;
     tts: string;
     ttsVoice: string;
+    pronunciation?: string;
+    pronunciationProvider?: string;
   };
 }
 
@@ -66,6 +71,10 @@ export function VoiceLabClient() {
   const [withTimestamps, setWithTimestamps] = useState(true);
   const [sttResult, setSttResult] = useState<SttResponse | null>(null);
   const [sttError, setSttError] = useState<string | null>(null);
+  const [lastWav, setLastWav] = useState<Blob | null>(null);
+  const [pronLoading, setPronLoading] = useState(false);
+  const [pronResult, setPronResult] = useState<PronunciationResult | null>(null);
+  const [pronMs, setPronMs] = useState<number | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
 
@@ -150,6 +159,8 @@ export function VoiceLabClient() {
         setSttLoading(true);
         try {
           const { wav } = await audioBlobToWav16k(rawBlob);
+          setLastWav(wav);
+          setPronResult(null);
           const form = new FormData();
           form.append('file', new File([wav], 'recording.wav', { type: 'audio/wav' }));
           form.append('withTimestamps', withTimestamps ? '1' : '0');
@@ -184,6 +195,30 @@ export function VoiceLabClient() {
     recorderRef.current?.stop();
     recorderRef.current = null;
     setRecording(false);
+  };
+
+  const handleAssessPronunciation = async () => {
+    if (!lastWav) return;
+    setPronLoading(true);
+    try {
+      const form = new FormData();
+      form.append('file', new File([lastWav], 'pron.wav', { type: 'audio/wav' }));
+      if (sttResult?.text) {
+        form.append('referenceText', sttResult.text);
+      }
+      const res = await fetch('/api/voice/pronunciation', { method: 'POST', body: form });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error?.message || `Pronunciation check failed (${res.status})`);
+      }
+      setPronResult(data.result as PronunciationResult);
+      setPronMs(typeof data.ms === 'number' ? data.ms : null);
+      toast.success('Đã chấm phát âm xong.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Lỗi chấm phát âm.');
+    } finally {
+      setPronLoading(false);
+    }
   };
 
   const handleSpeak = async () => {
@@ -283,7 +318,7 @@ export function VoiceLabClient() {
         <CardContent>
           {healthError && <p className='text-destructive text-sm'>{healthError}</p>}
           {health && (
-            <div className='grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-5'>
+            <div className='grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-6'>
               <div>
                 <p className='text-muted-foreground text-xs'>Chat model</p>
                 <p className='truncate font-mono text-xs'>{health.models.chat}</p>
@@ -300,6 +335,14 @@ export function VoiceLabClient() {
                 <p className='text-muted-foreground text-xs'>TTS model / voice</p>
                 <p className='truncate font-mono text-xs'>
                   {health.models.tts} ({health.models.ttsVoice})
+                </p>
+              </div>
+              <div>
+                <p className='text-muted-foreground text-xs'>Pronunciation</p>
+                <p className='truncate font-mono text-xs'>
+                  {health.azureSpeechConfigured
+                    ? 'Azure Speech (en-US)'
+                    : health.models.pronunciation || 'OpenRouter Audio'}
                 </p>
               </div>
               <div>
@@ -383,6 +426,27 @@ export function VoiceLabClient() {
                       {sttResult.words && <span>Words: {sttResult.words.length}</span>}
                       <span>Cost: ${(sttResult.costUsd ?? 0).toFixed(5)}</span>
                     </div>
+                    {lastWav && (
+                      <div className='flex items-center gap-2 pt-1'>
+                        <Button
+                          type='button'
+                          size='sm'
+                          variant='secondary'
+                          onClick={() => void handleAssessPronunciation()}
+                          disabled={pronLoading}
+                        >
+                          {pronLoading ? (
+                            <Icons.spinner className='mr-1.5 size-3.5 animate-spin' />
+                          ) : (
+                            <Icons.sparkles className='mr-1.5 size-3.5' />
+                          )}
+                          Assess Pronunciation
+                        </Button>
+                        {pronMs !== null && (
+                          <span className='text-muted-foreground text-xs'>{pronMs} ms</span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
               </CardContent>
@@ -437,6 +501,8 @@ export function VoiceLabClient() {
               </CardContent>
             </Card>
           </div>
+
+          {pronResult && <PronunciationPanel assessment={pronResult} />}
 
           {/* Echo Streaming Chat Card */}
           <Card>

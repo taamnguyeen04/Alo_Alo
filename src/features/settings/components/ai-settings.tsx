@@ -111,6 +111,20 @@ export function AiSettingsPanel() {
     queryFn: () =>
       fetch('/api/ai/models?kind=tts').then((r) => r.json() as Promise<{ models: CatalogModel[] }>)
   });
+  const audioCatalog = useQuery({
+    queryKey: ['ai-models', 'audio'],
+    queryFn: () =>
+      fetch('/api/ai/models?kind=audio').then(
+        (r) => r.json() as Promise<{ models: CatalogModel[] }>
+      )
+  });
+  const healthQuery = useQuery({
+    queryKey: ['ai-health-mini'],
+    queryFn: () =>
+      fetch('/api/ai/health').then(
+        (r) => r.json() as Promise<{ ok?: boolean; azureSpeechConfigured?: boolean }>
+      )
+  });
 
   const [draft, setDraft] = useState<Partial<AppSettings>>({});
   const [testingVoice, setTestingVoice] = useState(false);
@@ -203,6 +217,61 @@ export function AiSettingsPanel() {
           models={ttsCatalog.data?.models ?? []}
           onChange={(v) => setDraft((d) => ({ ...d, 'models.tts': v }))}
         />
+
+        <Card>
+          <CardHeader>
+            <div className='flex flex-wrap items-center justify-between gap-2'>
+              <CardTitle className='text-sm'>Pronunciation Assessment (IELTS Audio)</CardTitle>
+              <Badge
+                variant={healthQuery.data?.azureSpeechConfigured ? 'default' : 'outline'}
+                className='text-[11px]'
+              >
+                {healthQuery.data?.azureSpeechConfigured
+                  ? 'Azure Speech Ready'
+                  : 'Azure Speech: Not Configured'}
+              </Badge>
+            </div>
+            <CardDescription>
+              Assess word accuracy, ending sounds, word stress and intonation directly from WAV
+              audio. Auto uses Azure Speech when keys exist in .env.local, otherwise OpenRouter
+              audio models.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className='space-y-4'>
+            <div className='flex flex-wrap gap-2'>
+              {(
+                [
+                  { id: 'auto', label: 'Auto' },
+                  { id: 'openrouter', label: 'OpenRouter Audio' },
+                  { id: 'azure', label: 'Azure Speech (en-US)' },
+                  { id: 'off', label: 'Off' }
+                ] as const
+              ).map((opt) => (
+                <Button
+                  key={opt.id}
+                  type='button'
+                  size='sm'
+                  variant={
+                    (merged['pronunciation.provider'] ?? settings['pronunciation.provider']) ===
+                    opt.id
+                      ? 'default'
+                      : 'outline'
+                  }
+                  onClick={() => setDraft((d) => ({ ...d, 'pronunciation.provider': opt.id }))}
+                >
+                  {opt.label}
+                </Button>
+              ))}
+            </div>
+
+            <ModelPickerField
+              label='OpenRouter Audio Pronunciation Model (audio-input)'
+              value={merged['models.pronunciation'] ?? settings['models.pronunciation']}
+              models={audioCatalog.data?.models ?? []}
+              onChange={(v) => setDraft((d) => ({ ...d, 'models.pronunciation': v }))}
+            />
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>

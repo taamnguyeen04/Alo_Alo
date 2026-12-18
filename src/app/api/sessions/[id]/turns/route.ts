@@ -62,11 +62,18 @@ export async function POST(request: Request, context: RouteContext) {
     let audioPath: string | null = null;
     if (parsed.data.audioBase64 && /^[a-z0-9-]+$/i.test(sessionId)) {
       const currentSettings = await getSettings();
-      if (currentSettings['recordings.keep']) {
+      const shouldStoreForPronunciation =
+        session.room === 'ielts' &&
+        parsed.data.role === 'user' &&
+        currentSettings['pronunciation.provider'] !== 'off';
+      if (currentSettings['recordings.keep'] || shouldStoreForPronunciation) {
         const dir = path.join(process.cwd(), 'data', 'recordings', sessionId);
-        fs.mkdirSync(dir, { recursive: true });
+        fs.mkdirSync(/* turbopackIgnore: true */ dir, { recursive: true });
         const fileName = `${idx}.wav`;
-        fs.writeFileSync(path.join(dir, fileName), Buffer.from(parsed.data.audioBase64, 'base64'));
+        fs.writeFileSync(
+          /* turbopackIgnore: true */ path.join(dir, fileName),
+          Buffer.from(parsed.data.audioBase64, 'base64')
+        );
         audioPath = `recordings/${sessionId}/${fileName}`;
       }
     }

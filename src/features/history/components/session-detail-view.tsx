@@ -136,7 +136,7 @@ export function SessionDetailView({
                 turnsByQuestion={interviewData.turnsByQuestion}
               />
             )}
-            {ieltsReport && <IeltsReportView report={ieltsReport} />}
+            {ieltsReport && <IeltsReportView report={ieltsReport} sessionId={session.id} />}
           </TabsContent>
         )}
 

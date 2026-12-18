@@ -49,6 +49,10 @@ OPENROUTER_EVAL_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
 OPENROUTER_STT_MODEL=fish-audio/transcribe-2-pro:free
 OPENROUTER_TTS_MODEL=fish-audio/s3-pro:free
 OPENROUTER_TTS_VOICE=alloy
+OPENROUTER_PRONUNCIATION_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+# Tuỳ chọn (nếu muốn chấm phát âm theo âm vị chuẩn en-US của Azure Speech):
+# AZURE_SPEECH_KEY=
+# AZURE_SPEECH_REGION=
 ```
 
 > **Lưu ý:** `bun install` tự động chạy `scripts/copy-vad-assets.mjs` để copy file ONNX/WASM của Silero VAD vào `public/vad/` (được gitignore).

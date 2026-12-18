@@ -48,13 +48,11 @@ export class IeltsController implements RoomController {
   private p3Idx = 0;
   private p3FollowUpUsed = false;
   private p3StartedAt = 0;
-  private keepRecordings = false;
   private finished = false;
 
-  constructor(params: { sessionId: string; script: IeltsTestScript; keepRecordings?: boolean }) {
+  constructor(params: { sessionId: string; script: IeltsTestScript }) {
     this.sessionId = params.sessionId;
     this.script = params.script;
-    this.keepRecordings = params.keepRecordings ?? false;
 
     for (const topic of this.script.part1Topics) {
       topic.questions.forEach((q, qIdx) => {
@@ -105,10 +103,6 @@ export class IeltsController implements RoomController {
     return state as unknown as Record<string, unknown>;
   }
 
-  setKeepRecordings(enabled: boolean): void {
-    this.keepRecordings = enabled;
-  }
-
   private async saveTurn(params: {
     role: 'user' | 'assistant';
     text: string;
@@ -118,7 +112,8 @@ export class IeltsController implements RoomController {
   }): Promise<void> {
     if (!params.text.trim()) return;
     let audioBase64: string | undefined;
-    if (this.keepRecordings && params.audio) {
+    // Always send user WAV in IELTS so server can run Pronunciation Assessment (temp files are cleaned if recordings.keep=false).
+    if (params.role === 'user' && params.audio) {
       audioBase64 = await blobToBase64(params.audio).catch(() => undefined);
     }
     await fetch(`/api/sessions/${this.sessionId}/turns`, {

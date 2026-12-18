@@ -46,8 +46,11 @@ export async function GET() {
         eval: config.evalModel,
         stt: config.sttModel,
         tts: config.ttsModel,
-        ttsVoice: config.ttsVoice
-      }
+        ttsVoice: config.ttsVoice,
+        pronunciation: config.pronunciationModel,
+        pronunciationProvider: config.pronunciationProvider
+      },
+      azureSpeechConfigured: Boolean(config.azureSpeechKey && config.azureSpeechRegion)
     });
   } catch (err) {
     return aiErrorResponse(err);

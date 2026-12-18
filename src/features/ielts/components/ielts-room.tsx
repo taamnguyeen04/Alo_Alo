@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -61,10 +61,6 @@ export function IeltsRoom({ sessionId, script }: IeltsRoomProps) {
       router.push(`/dashboard/ielts/report/${sessionId}`);
     }
   });
-
-  useEffect(() => {
-    controller.setKeepRecordings(Boolean(settings?.['recordings.keep']));
-  }, [controller, settings]);
 
   const isActive = session.state !== 'idle' && session.state !== 'ended';
 
