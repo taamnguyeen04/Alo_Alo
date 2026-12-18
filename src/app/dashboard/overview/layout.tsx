@@ -1,4 +1,3 @@
-import { auth } from '@clerk/nextjs/server';
 import PageContainer from '@/components/layout/page-container';
 import {
   ActivityTile,
@@ -24,8 +23,6 @@ export default async function OverViewLayout({
   bar_stats: React.ReactNode;
   area_stats: React.ReactNode;
 }) {
-  await auth.protect();
-
   return (
     <PageContainer>
       <div className='flex flex-1 flex-col gap-4'>
