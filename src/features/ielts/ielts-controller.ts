@@ -4,6 +4,7 @@ import type {
   TimerEventKind,
   UserTurn
 } from '@/features/voice/engine/types';
+import { blobToBase64 } from '@/features/voice/lib/wav';
 import type { IeltsCueCard, IeltsPart3TurnDecision, IeltsTestScript } from './schemas';
 
 export type IeltsPhase =
@@ -47,11 +48,13 @@ export class IeltsController implements RoomController {
   private p3Idx = 0;
   private p3FollowUpUsed = false;
   private p3StartedAt = 0;
+  private keepRecordings = false;
   private finished = false;
 
-  constructor(params: { sessionId: string; script: IeltsTestScript }) {
+  constructor(params: { sessionId: string; script: IeltsTestScript; keepRecordings?: boolean }) {
     this.sessionId = params.sessionId;
     this.script = params.script;
+    this.keepRecordings = params.keepRecordings ?? false;
 
     for (const topic of this.script.part1Topics) {
       topic.questions.forEach((q, qIdx) => {
@@ -102,13 +105,22 @@ export class IeltsController implements RoomController {
     return state as unknown as Record<string, unknown>;
   }
 
+  setKeepRecordings(enabled: boolean): void {
+    this.keepRecordings = enabled;
+  }
+
   private async saveTurn(params: {
     role: 'user' | 'assistant';
     text: string;
     part: 'p1' | 'p2' | 'p3';
     metrics?: UserTurn['metrics'];
+    audio?: Blob;
   }): Promise<void> {
     if (!params.text.trim()) return;
+    let audioBase64: string | undefined;
+    if (this.keepRecordings && params.audio) {
+      audioBase64 = await blobToBase64(params.audio).catch(() => undefined);
+    }
     await fetch(`/api/sessions/${this.sessionId}/turns`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -116,7 +128,8 @@ export class IeltsController implements RoomController {
         role: params.role,
         text: params.text.trim(),
         part: params.part,
-        metrics: params.metrics
+        metrics: params.metrics,
+        audioBase64
       })
     }).catch(() => undefined);
   }
@@ -228,7 +241,13 @@ export class IeltsController implements RoomController {
 
   async onUserTurn(turn: UserTurn): Promise<AssistantReply> {
     const partTag = this.getCurrentPartTag();
-    void this.saveTurn({ role: 'user', text: turn.text, part: partTag, metrics: turn.metrics });
+    void this.saveTurn({
+      role: 'user',
+      text: turn.text,
+      part: partTag,
+      metrics: turn.metrics,
+      audio: turn.audio
+    });
 
     if (this.phase === 'intro-name') {
       this.phase = 'part1';

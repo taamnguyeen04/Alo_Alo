@@ -1,3 +1,5 @@
+> **Ghi chú lịch sử (Historical Reference Only):** Đây là file tài liệu gốc của template dashboard ban đầu. Toàn bộ quy ước hiện hành của **Alo_Alo** nằm trong [AGENTS.md](../../AGENTS.md) và [README.md](../../README.md). Các phần liên quan tới Clerk, RBAC, Sentry, Products/Users mock API đã được gỡ bỏ khỏi dự án.
+
 # AGENTS.md - AI Coding Agent Reference
 
 This file provides essential information for AI coding agents working on this project. It contains project-specific details, conventions, and guidelines that complement the README.

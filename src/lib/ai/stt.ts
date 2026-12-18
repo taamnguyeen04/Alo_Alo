@@ -92,6 +92,12 @@ export async function transcribe(
 
   let res = await callEndpoint(withTimestamps);
 
+  // Brief backoff retry on transient 429 or 5xx upstream errors.
+  if (!res.ok && (res.status === 429 || res.status >= 500)) {
+    await new Promise((r) => setTimeout(r, 900));
+    res = await callEndpoint(withTimestamps);
+  }
+
   // Some STT models reject verbose_json / timestamp_granularities; retry with plain json.
   if (!res.ok && res.status === 400 && withTimestamps) {
     res = await callEndpoint(false);

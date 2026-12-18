@@ -19,9 +19,60 @@ export default function KBar({ children }: { children: React.ReactNode }) {
       router.push(url);
     };
 
+    const quickActions = [
+      {
+        id: 'quickStartChill',
+        name: 'Start Chill Room',
+        keywords: 'chill start casual speaking pip handsfree',
+        section: 'Quick Actions',
+        subtitle: 'Open casual English conversation with floating PiP',
+        perform: () => navigateTo('/dashboard/chill')
+      },
+      {
+        id: 'quickNewInterview',
+        name: 'New AI Technical Interview',
+        keywords: 'interview start preset ml ai rag llm',
+        section: 'Quick Actions',
+        subtitle: 'Configure or launch from a saved AI interview preset',
+        perform: () => navigateTo('/dashboard/interview')
+      },
+      {
+        id: 'quickStartIelts',
+        name: 'Start IELTS Speaking Mock',
+        keywords: 'ielts mock exam speaking part 1 2 3 band',
+        section: 'Quick Actions',
+        subtitle: 'Launch Full Test or practice a single IELTS part',
+        perform: () => navigateTo('/dashboard/ielts')
+      },
+      {
+        id: 'quickReviewVocab',
+        name: 'Review Vocabulary',
+        keywords: 'vocab words review spoken practice flashcard',
+        section: 'Quick Actions',
+        subtitle: 'Practice saved words and phrases aloud',
+        perform: () => navigateTo('/dashboard/vocab')
+      },
+      {
+        id: 'quickConfigureAi',
+        name: 'Configure AI Models & Voice',
+        keywords: 'models openrouter llm stt tts voice speed',
+        section: 'Quick Actions',
+        subtitle: 'Pick OpenRouter models and test TTS voice',
+        perform: () => navigateTo('/dashboard/settings/ai')
+      },
+      {
+        id: 'quickCalibrateMic',
+        name: 'Calibrate Mic & VAD',
+        keywords: 'mic microphone vad calibrate headphones barge-in',
+        section: 'Quick Actions',
+        subtitle: 'Select microphone, test input level, and calibrate room noise',
+        perform: () => navigateTo('/dashboard/settings/voice')
+      }
+    ];
+
     const allItems = filteredGroups.flatMap((group) => group.items);
 
-    return allItems.flatMap((navItem) => {
+    const navActions = allItems.flatMap((navItem) => {
       // Only include base action if the navItem has a real URL and is not just a container
       const baseAction =
         navItem.url !== '#'
@@ -51,6 +102,8 @@ export default function KBar({ children }: { children: React.ReactNode }) {
       // Return only valid actions (ignoring null base actions for containers)
       return baseAction ? [baseAction, ...childActions] : childActions;
     });
+
+    return [...quickActions, ...navActions];
   }, [router, filteredGroups]);
 
   return (

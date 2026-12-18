@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -17,6 +17,7 @@ import { SessionToolbar } from '@/features/voice/components/session-toolbar';
 import { StateBadge } from '@/features/voice/components/state-badge';
 import { TranscriptView } from '@/features/voice/components/transcript-view';
 import { VoiceOrb } from '@/features/voice/components/voice-orb';
+import { useRoomShortcuts } from '@/features/voice/hooks/use-room-shortcuts';
 import { useVoiceSession } from '@/features/voice/hooks/use-voice-session';
 import { InterviewController, type InterviewUiState } from '../interview-controller';
 import { getMaxFollowUps, type InterviewConfig, type QuestionPlan } from '../schemas';
@@ -67,14 +68,33 @@ export function InterviewRoom({ sessionId, config, plan }: InterviewRoomProps) {
     }
   });
 
+  useEffect(() => {
+    controller.setKeepRecordings(Boolean(settings?.['recordings.keep']));
+  }, [controller, settings]);
+
   const isActive = session.state !== 'idle' && session.state !== 'ended';
 
-  const handleEndAndEvaluate = async () => {
+  const handleEndAndEvaluate = useCallback(async () => {
     setEvaluating(true);
     toast.info('Evaluating your technical & English performance...');
     await session.end();
     setEvaluating(false);
-  };
+  }, [session]);
+
+  const handlePauseOrResume = useCallback(() => {
+    if (session.state === 'paused') {
+      void session.resume();
+    } else {
+      void session.pause();
+    }
+  }, [session]);
+
+  useRoomShortcuts({
+    active: isActive,
+    onToggleMute: session.toggleMute,
+    onTogglePause: handlePauseOrResume,
+    onRequestEnd: () => void handleEndAndEvaluate()
+  });
 
   const handleToggleThinking = async () => {
     const next = !thinkingHold;
@@ -195,7 +215,7 @@ export function InterviewRoom({ sessionId, config, plan }: InterviewRoomProps) {
           <CardHeader>
             <CardTitle className='text-base'>Interview Transcript</CardTitle>
             <CardDescription>
-              Speak naturally or use the fallback text input if needed.
+              Speak naturally or type below. Shortcuts: M mute AI · P pause/resume · Esc end.
             </CardDescription>
           </CardHeader>
           <CardContent className='flex flex-1 flex-col gap-3'>

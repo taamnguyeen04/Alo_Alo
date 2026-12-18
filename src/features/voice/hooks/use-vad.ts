@@ -160,9 +160,13 @@ export function useVad(options: UseVadOptions) {
       const msg =
         err instanceof DOMException && err.name === 'NotAllowedError'
           ? 'Quyền micro bị từ chối. Hãy bấm biểu tượng khóa/micro trên thanh địa chỉ Chrome/Edge cho localhost để cho phép sử dụng micro.'
-          : err instanceof Error
-            ? err.message
-            : 'Không thể khởi tạo Voice Activity Detection (VAD).';
+          : err instanceof DOMException && err.name === 'NotReadableError'
+            ? 'Micro đang bị ứng dụng khác (Zoom, Discord, Meet...) chiếm dụng. Hãy đóng ứng dụng đó rồi thử lại.'
+            : err instanceof DOMException && err.name === 'NotFoundError'
+              ? 'Không tìm thấy micro. Kiểm tra lại thiết bị âm thanh trong Windows hoặc Settings → Mic & VAD.'
+              : err instanceof Error
+                ? err.message
+                : 'Không thể khởi tạo Voice Activity Detection (VAD).';
       setErrored(msg);
       throw new Error(msg, { cause: err });
     } finally {

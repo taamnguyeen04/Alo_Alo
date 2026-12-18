@@ -43,6 +43,19 @@ function makeId(): string {
     : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function formatVoiceError(err: unknown, fallback: string): string {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return 'Mất kết nối mạng. Hãy kiểm tra Wi-Fi/Ethernet rồi bấm Retry để tiếp tục phiên nói.';
+  }
+  if (err instanceof TypeError && /fetch|network/i.test(err.message)) {
+    return 'Không kết nối được tới server hoặc OpenRouter. Kiểm tra mạng rồi bấm Retry.';
+  }
+  if (err instanceof Error && err.message) {
+    return err.message;
+  }
+  return fallback;
+}
+
 async function fetchTtsAudio(
   text: string,
   opts?: { voice?: string; speed?: number; cacheKey?: string; signal?: AbortSignal }
@@ -391,7 +404,7 @@ export function useVoiceSession(options: UseVoiceSessionOptions) {
         const llmMs = Math.round(performance.now() - llmStart);
         await handleAssistantReply(reply, { sttMs: opts?.sttMs ?? 0, llmMs });
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Không nhận được phản hồi từ AI.';
+        const msg = formatVoiceError(err, 'Không nhận được phản hồi từ AI.');
         dispatch({ type: 'ERROR', message: msg });
         toast.error(msg);
       }
@@ -429,7 +442,7 @@ export function useVoiceSession(options: UseVoiceSessionOptions) {
           sttMs
         });
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Lỗi chuyển giọng nói thành văn bản.';
+        const msg = formatVoiceError(err, 'Lỗi chuyển giọng nói thành văn bản.');
         dispatch({ type: 'ERROR', message: msg });
         toast.error(msg);
       }
@@ -560,7 +573,7 @@ export function useVoiceSession(options: UseVoiceSessionOptions) {
       const reply = await optionsRef.current.controller.start();
       await handleAssistantReply(reply, { sttMs: 0, llmMs: Math.round(performance.now() - t0) });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Không thể bắt đầu phiên nói.';
+      const msg = formatVoiceError(err, 'Không thể bắt đầu phiên nói.');
       dispatch({ type: 'ERROR', message: msg });
       toast.error(msg);
     }
@@ -649,7 +662,7 @@ export function useVoiceSession(options: UseVoiceSessionOptions) {
         const reply = await optionsRef.current.controller.onCommand(cmd);
         await handleAssistantReply(reply, { sttMs: 0, llmMs: Math.round(performance.now() - t0) });
       } catch (err) {
-        const msg = err instanceof Error ? err.message : `Command ${cmd} failed`;
+        const msg = formatVoiceError(err, `Command ${cmd} failed`);
         dispatch({ type: 'ERROR', message: msg });
         toast.error(msg);
       }
@@ -697,7 +710,7 @@ export function useVoiceSession(options: UseVoiceSessionOptions) {
       optionsRef.current.onSessionFinished?.(result);
       return result;
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Lỗi khi kết thúc phiên.';
+      const msg = formatVoiceError(err, 'Lỗi khi kết thúc phiên.');
       toast.error(msg);
       return null;
     }

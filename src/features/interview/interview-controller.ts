@@ -4,6 +4,7 @@ import type {
   RoomController,
   UserTurn
 } from '@/features/voice/engine/types';
+import { blobToBase64 } from '@/features/voice/lib/wav';
 import {
   getMaxFollowUps,
   type InterviewConfig,
@@ -29,12 +30,23 @@ export class InterviewController implements RoomController {
   private followUpsUsed = 0;
   private currentAnswers: string[] = [];
   private nextTtsSpeed: number | undefined;
+  private keepRecordings = false;
   private finished = false;
 
-  constructor(params: { sessionId: string; config: InterviewConfig; plan: QuestionPlan }) {
+  constructor(params: {
+    sessionId: string;
+    config: InterviewConfig;
+    plan: QuestionPlan;
+    keepRecordings?: boolean;
+  }) {
     this.sessionId = params.sessionId;
     this.config = params.config;
     this.plan = params.plan;
+    this.keepRecordings = params.keepRecordings ?? false;
+  }
+
+  setKeepRecordings(enabled: boolean): void {
+    this.keepRecordings = enabled;
   }
 
   private get currentQuestion(): InterviewQuestion | null {
@@ -62,8 +74,13 @@ export class InterviewController implements RoomController {
     text: string;
     part: string;
     metrics?: UserTurn['metrics'];
+    audio?: Blob;
   }): Promise<void> {
     if (!params.text.trim()) return;
+    let audioBase64: string | undefined;
+    if (this.keepRecordings && params.audio) {
+      audioBase64 = await blobToBase64(params.audio).catch(() => undefined);
+    }
     await fetch(`/api/sessions/${this.sessionId}/turns`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -71,7 +88,8 @@ export class InterviewController implements RoomController {
         role: params.role,
         text: params.text.trim(),
         part: params.part,
-        metrics: params.metrics
+        metrics: params.metrics,
+        audioBase64
       })
     }).catch(() => undefined);
   }
@@ -145,7 +163,13 @@ export class InterviewController implements RoomController {
     }
 
     this.currentAnswers.push(turn.text);
-    void this.saveTurn({ role: 'user', text: turn.text, part: q.id, metrics: turn.metrics });
+    void this.saveTurn({
+      role: 'user',
+      text: turn.text,
+      part: q.id,
+      metrics: turn.metrics,
+      audio: turn.audio
+    });
 
     const isLastQuestion = this.index >= this.plan.questions.length - 1;
     const res = await fetch('/api/rooms/interview/turn', {

@@ -67,3 +67,13 @@ export async function audioBlobToWav16k(
     await audioCtx.close();
   }
 }
+
+/** Converts an audio Blob into pure base64 (no data URL prefix) for JSON transport. */
+export async function blobToBase64(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i] ?? 0);
+  }
+  return btoa(binary);
+}

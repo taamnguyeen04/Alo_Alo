@@ -50,6 +50,10 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
     { title: 'Settings', link: '/dashboard/settings' },
     { title: 'Mic & VAD', link: '/dashboard/settings/voice' }
   ],
+  '/dashboard/settings/general': [
+    { title: 'Settings', link: '/dashboard/settings' },
+    { title: 'General & Data', link: '/dashboard/settings/general' }
+  ],
   '/dashboard/settings/appearance': [
     { title: 'Settings', link: '/dashboard/settings' },
     { title: 'Appearance', link: '/dashboard/settings/appearance' }

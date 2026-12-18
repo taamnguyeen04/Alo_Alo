@@ -1,6 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+
+const subscribeNoop = () => () => {};
+const getPipSupportedClient = () =>
+  typeof window !== 'undefined' && typeof window.documentPictureInPicture !== 'undefined';
+const getPipSupportedServer = () => false;
 
 function copyStylesToWindow(targetWin: Window): void {
   const targetDoc = targetWin.document;
@@ -37,8 +42,11 @@ function copyStylesToWindow(targetWin: Window): void {
 
 export function useDocumentPip() {
   const [pipWindow, setPipWindow] = useState<Window | null>(null);
-  const supported =
-    typeof window !== 'undefined' && typeof window.documentPictureInPicture !== 'undefined';
+  const supported = useSyncExternalStore(
+    subscribeNoop,
+    getPipSupportedClient,
+    getPipSupportedServer
+  );
 
   const closePip = useCallback(() => {
     setPipWindow((current) => {

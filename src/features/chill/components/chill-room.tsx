@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -17,6 +17,7 @@ import { SessionToolbar } from '@/features/voice/components/session-toolbar';
 import { StateBadge } from '@/features/voice/components/state-badge';
 import { TranscriptView } from '@/features/voice/components/transcript-view';
 import { VoiceOrb } from '@/features/voice/components/voice-orb';
+import { useRoomShortcuts } from '@/features/voice/hooks/use-room-shortcuts';
 import { useVoiceSession } from '@/features/voice/hooks/use-voice-session';
 import { ChillController } from '../chill-controller';
 import { useDocumentPip } from '../pip/use-document-pip';
@@ -88,6 +89,12 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
     };
   }, [session]);
 
+  useEffect(() => {
+    controller.setKeepRecordings(Boolean(settings?.['recordings.keep']));
+  }, [controller, settings]);
+
+  const isActive = session.state !== 'idle' && session.state !== 'ended';
+
   const handleSelectTopic = (topic: ChillTopic) => {
     setSelectedTopic(topic);
     controller.setTopic(topic);
@@ -99,20 +106,26 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
     await session.start();
   };
 
-  const handleEnd = async () => {
+  const handleEnd = useCallback(async () => {
     pip.closePip();
     setSummarizing(true);
     await session.end();
     setSummarizing(false);
-  };
+  }, [pip, session]);
 
-  const handlePauseOrResume = () => {
+  const handlePauseOrResume = useCallback(() => {
     if (session.state === 'paused') {
       void session.resume();
     } else {
       void session.pause();
     }
-  };
+  }, [session]);
+
+  const handleTogglePip = useCallback(() => {
+    if (pip.supported) {
+      void (pip.isOpen ? pip.closePip() : pip.openPip());
+    }
+  }, [pip]);
 
   const handleTextSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -122,36 +135,13 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
     await session.sendTextFallback(text);
   };
 
-  // Global keyboard shortcuts inside Chill Room (M = mute, P = pause, Ctrl+Shift+P = PiP)
-  useEffect(() => {
-    const onKeyDown = (ev: KeyboardEvent) => {
-      const tag = (ev.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
-      if (ev.ctrlKey && ev.shiftKey && ev.key.toLowerCase() === 'p') {
-        ev.preventDefault();
-        if (pip.supported) {
-          void (pip.isOpen ? pip.closePip() : pip.openPip());
-        }
-        return;
-      }
-      if (ev.key.toLowerCase() === 'm') {
-        session.toggleMute();
-      } else if (
-        ev.key.toLowerCase() === 'p' &&
-        session.state !== 'idle' &&
-        session.state !== 'ended'
-      ) {
-        if (session.state === 'paused') {
-          void session.resume();
-        } else {
-          void session.pause();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [pip, session]);
+  useRoomShortcuts({
+    active: isActive,
+    onToggleMute: session.toggleMute,
+    onTogglePause: handlePauseOrResume,
+    onRequestEnd: () => void handleEnd(),
+    onTogglePip: handleTogglePip
+  });
 
   if (miniOnly) {
     return (
@@ -166,8 +156,6 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
       />
     );
   }
-
-  const isActive = session.state !== 'idle' && session.state !== 'ended';
 
   return (
     <div className='flex flex-col gap-5'>
@@ -283,7 +271,7 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
             <CardHeader>
               <CardTitle className='text-base'>Conversation</CardTitle>
               <CardDescription>
-                Shortcuts: M mute AI · P pause/resume · Ctrl+Shift+P floating PiP.
+                Shortcuts: M mute AI · P pause/resume · Esc end · Ctrl+Shift+P floating PiP.
               </CardDescription>
             </CardHeader>
             <CardContent className='flex flex-1 flex-col gap-3'>

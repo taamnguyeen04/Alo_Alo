@@ -65,6 +65,12 @@ export async function synthesize(
 
   let res = await callTts(fullPayload);
 
+  // Brief backoff retry on transient 429 or 5xx upstream errors.
+  if (!res.ok && (res.status === 429 || res.status >= 500)) {
+    await new Promise((r) => setTimeout(r, 900));
+    res = await callTts(fullPayload);
+  }
+
   // Retry without optional speed/instructions if provider returns 400.
   if (
     !res.ok &&

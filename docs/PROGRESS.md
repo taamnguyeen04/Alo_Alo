@@ -17,7 +17,7 @@
 | 6 | Interview Room | ✅ Xong | 2026-12-18 |
 | 7 | IELTS Room | ✅ Xong | 2026-12-18 |
 | 8 | Lịch sử, tiến bộ, từ vựng | ✅ Xong | 2026-12-18 |
-| 9 | Hoàn thiện | ⬜ Chưa | |
+| 9 | Hoàn thiện | ✅ Xong | 2026-12-18 |
 | 10 | (tuỳ chọn) Chấm phát âm | ⬜ Chưa | |
 | 11 | (tuỳ chọn) Tauri | ⬜ Chưa | |
 
@@ -126,6 +126,28 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Xây **Vocabulary** (`/dashboard/vocab` + `/api/vocab`, `/api/vocab/[id]`, `/api/vocab/review`): thêm/sửa/xoá/tìm kiếm từ mới và **chế độ ôn nói câu bằng giọng nói** (thu âm → STT → LLM chấm & gợi ý câu tự nhiên → tăng `reviewCount`).
   - Xoá toàn bộ code demo của template (`products`, `users`, `ai-chat`, `overview` demo, `constants/mock-api*`, `@faker-js/faker`).
   - Xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test` (22/22 pass), `build` (39 routes) pass.
+
+### GĐ 9 — Hoàn thiện: Settings UI, tối ưu độ trễ, phím tắt, tài liệu & launcher (2026-12-18)
+- Đã làm:
+  - Hoàn thiện đầy đủ 3 trang Settings còn lại:
+    - **Models & Voice** (`/dashboard/settings/ai`): chọn model Chat / Eval / STT / TTS từ `/api/ai/models` có tìm kiếm và hiển thị giá (`FREE ($0)` hoặc giá theo 1M token), chọn voice TTS động theo model + nút `Test Voice`, thanh tốc độ nói.
+    - **Mic & VAD** (`/dashboard/settings/voice`): liệt kê micro (`enumerateDevices`), thanh đo âm lượng trực tiếp, nút **Calibrate (5s)** đo độ ồn nền phòng và gợi ý ngưỡng VAD, bật/tắt Headphones Barge-in, chỉnh ngưỡng `positiveSpeechThreshold` và `redemptionMs` riêng cho Chill / Interview / IELTS.
+    - **General & Data** (`/dashboard/settings/general`): ngôn ngữ nhận xét (`vi`/`en`), giới hạn phút/ngày, tự bắt chuyện Chill Room, bật/tắt lưu file ghi âm WAV (`recordings.keep` nối thẳng vào cả 3 room controllers), nút **Export JSON Backup** (`/api/data/export`), và **Danger Zone** xoá toàn bộ dữ liệu xác nhận 2 bước (`/api/data/reset`).
+  - Tối ưu độ trễ & độ ổn định:
+    - Nâng cấp `/api/voice/tts` lưu cache đĩa (`data/tts-cache/<sha256>.mp3`) cho các câu thoại cố định của examiner (`X-Alo-Tts-Cache: HIT|MISS`) kết hợp streaming tách câu + prefetch hàng đợi trong `useVoiceSession` / `useAudioPlayer`.
+    - Thêm retry backoff cho HTTP `429`/`5xx` trong `src/lib/ai/{stt,tts}.ts` và thông báo lỗi thân thiện bằng tiếng Việt cho mất mạng, micro bị chiếm dụng (`NotReadableError`), không tìm thấy micro (`NotFoundError`), hết credit (`402`), và rate limit (`429`).
+  - Phím tắt & Command Palette:
+    - Tạo hook dùng chung `useRoomShortcuts` (`M` tắt tiếng AI, `P` tạm dừng/tiếp tục, `Esc` kết thúc có xác nhận, `Ctrl+Shift+P` PiP ở Chill Room) gắn vào cả 3 phòng.
+    - Bổ sung nhóm `Quick Actions` vào `kbar` (`Ctrl+K`): Start Chill Room, New AI Technical Interview, Start IELTS Speaking Mock, Review Vocabulary, Configure AI Models & Voice, Calibrate Mic & VAD.
+  - Dọn dẹp & tài liệu: xoá helper settings thừa của template, đánh dấu ghi chú lịch sử ở `docs/template/TEMPLATE_AGENTS.md`, viết lại `README.md` cho người dùng cuối, tạo launcher Windows `scripts/start-alo.ps1`.
+  - Sửa lỗi SSR hydration của `useDocumentPip` bằng `useSyncExternalStore` phát hiện khi kiểm thử live trên trình duyệt.
+  - Xác minh E2E trực tiếp trên trình duyệt qua toàn bộ 11 route + `Ctrl+K` + `/api/ai/health` (0 lỗi console, 0 HTTP error >= 400, không lộ `OPENROUTER_API_KEY` ra client), cùng `typecheck`, `lint`, `test` (22/22 pass), `build` (42 routes) đều pass.
+- Nợ kỹ thuật / tuỳ chọn sau này:
+  - GĐ 10 (chấm phát âm chuyên sâu bằng audio-capable model / Azure Pronunciation Assessment) và GĐ 11 (vỏ desktop Tauri) để mở khi có nhu cầu.
+- Cách test thủ công:
+  - Double-click hoặc chạy `powershell -ExecutionPolicy Bypass -File .\scripts\start-alo.ps1`.
+  - Vào `/dashboard/settings/ai` bấm `Test Voice`, vào `/dashboard/settings/voice` bấm `Calibrate (5s)`.
+  - Thử nói chuyện ở Chill Room (mở `Float PiP`), Interview Room (`Repeat`/`Hint`/`Skip`), và IELTS Room (`Part 2` prep + long-turn).
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

@@ -1,18 +1,10 @@
 import type { AssistantReply, RoomController, UserTurn } from '@/features/voice/engine/types';
+import { blobToBase64 } from '@/features/voice/lib/wav';
 import type { ChillSummary, ChillTopic } from './schemas';
 
 interface HistoryMsg {
   role: 'user' | 'assistant';
   content: string;
-}
-
-async function blobToBase64(blob: Blob): Promise<string> {
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) {
-    binary += String.fromCharCode(bytes[i] ?? 0);
-  }
-  return btoa(binary);
 }
 
 async function* readTextStream(res: Response): AsyncIterable<string> {
@@ -46,6 +38,10 @@ export class ChillController implements RoomController {
 
   setTopic(topic: ChillTopic): void {
     this.topic = topic;
+  }
+
+  setKeepRecordings(enabled: boolean): void {
+    this.keepRecordings = enabled;
   }
 
   getSessionId(): string | null {

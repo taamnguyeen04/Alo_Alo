@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -17,6 +17,7 @@ import { SessionToolbar } from '@/features/voice/components/session-toolbar';
 import { StateBadge } from '@/features/voice/components/state-badge';
 import { TranscriptView } from '@/features/voice/components/transcript-view';
 import { VoiceOrb } from '@/features/voice/components/voice-orb';
+import { useRoomShortcuts } from '@/features/voice/hooks/use-room-shortcuts';
 import { useVoiceSession } from '@/features/voice/hooks/use-voice-session';
 import { IeltsController, type IeltsUiState } from '../ielts-controller';
 import type { IeltsTestScript } from '../schemas';
@@ -61,14 +62,33 @@ export function IeltsRoom({ sessionId, script }: IeltsRoomProps) {
     }
   });
 
+  useEffect(() => {
+    controller.setKeepRecordings(Boolean(settings?.['recordings.keep']));
+  }, [controller, settings]);
+
   const isActive = session.state !== 'idle' && session.state !== 'ended';
 
-  const handleFinish = async () => {
+  const handleFinish = useCallback(async () => {
     setEvaluating(true);
     toast.info('Rating all 4 IELTS Speaking criteria...');
     await session.end();
     setEvaluating(false);
-  };
+  }, [session]);
+
+  const handlePauseOrResume = useCallback(() => {
+    if (session.state === 'paused') {
+      void session.resume();
+    } else {
+      void session.pause();
+    }
+  }, [session]);
+
+  useRoomShortcuts({
+    active: isActive,
+    onToggleMute: session.toggleMute,
+    onTogglePause: handlePauseOrResume,
+    onRequestEnd: () => void handleFinish()
+  });
 
   const handleTextSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -168,7 +188,8 @@ export function IeltsRoom({ sessionId, script }: IeltsRoomProps) {
           <CardHeader>
             <CardTitle className='text-base'>Exam Transcript</CardTitle>
             <CardDescription>
-              Current prompt: {uiState.questionText || 'Press Start Speaking to begin the exam.'}
+              Current prompt: {uiState.questionText || 'Press Start Speaking to begin the exam.'} ·
+              Shortcuts: M mute · P pause · Esc finish
             </CardDescription>
           </CardHeader>
           <CardContent className='flex flex-1 flex-col gap-3'>
