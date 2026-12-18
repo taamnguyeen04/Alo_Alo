@@ -10,7 +10,7 @@
 | — | Khởi tạo repo + template Kiranism (đã dọn Clerk/Sentry/demo) + plan | ✅ Xong | 2026-12-18 |
 | 0 | Chuẩn bị máy và chạy template | ✅ Xong | 2026-12-18 |
 | 1 | Đổi thương hiệu, điều hướng, khung route | ✅ Xong | 2026-12-18 |
-| 2 | Lớp AI server (OpenRouter) + Voice Lab | ⬜ Chưa | |
+| 2 | Lớp AI server (OpenRouter) + Voice Lab | ✅ Xong | 2026-12-18 |
 | 3 | Dữ liệu SQLite + Drizzle, settings, profile | ⬜ Chưa | |
 | 4 | Voice Engine client | ⬜ Chưa | |
 | 5 | Chill Room + PiP | ⬜ Chưa | |
@@ -65,6 +65,17 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 - Nợ kỹ thuật / để sau:
   - Các trang phòng và settings mới hiện là placeholder, sẽ triển khai dần từ GĐ 2 → GĐ 9.
 
+### GĐ 2 — Lớp AI phía server (OpenRouter) + Voice Lab (2026-12-18)
+- Đã làm:
+  - Cài `@openrouter/ai-sdk-provider@3.1.0`, `server-only`, `vitest@5.1.2` + `vitest.config.ts` + script `test`.
+  - Xây dựng toàn bộ module `src/lib/ai/*` (`env`, `errors`, `openrouter`, `models`, `stt`, `tts`, `llm`, `index`) đều có `import 'server-only'`, API key tuyệt đối chỉ ở server.
+  - Tạo 5 route handler (`runtime = 'nodejs'`): `/api/voice/stt`, `/api/voice/tts`, `/api/ai/models`, `/api/ai/health`, `/api/rooms/echo/reply` (dùng API không deprecated của AI SDK v7: `instructions`, `createTextStreamResponse`, `toTextStream`, `Output.object`, `finalStep.providerMetadata`).
+  - Viết bộ mã hóa WAV 16 kHz mono phía client (`src/features/voice/lib/wav.ts`) và giao diện Voice Lab (`/dashboard/dev/voice-lab`) test Health, STT, TTS, Echo Stream.
+  - Viết 4 file unit test (`wav`, `env`, `models`, `stt-tts` — 8/8 tests pass), xác minh `typecheck`, `lint`, `test`, `build` (28 routes) đều pass.
+- Quyết định:
+  - Chốt stack mặc định 100% miễn phí (`$0`) đã benchmark thực tế: Chat `nvidia/nemotron-3.5-super-vl:free` (tắt `reasoning` để đạt ~1.1 s), Eval `nvidia/nemotron-3-ultra-550b-a55b:free`, STT `fish-audio/transcribe-2-pro:free` (hỗ trợ `verbose_json` word timestamps, tự lọc `<|speaker:N|>`), TTS `fish-audio/s3-pro:free` (`voice: alloy`, MP3 ~540 ms).
+  - `generateStructured` hỗ trợ fallback 2 bước (`Output.object` → JSON-only + `schema.parse`) để ổn định với cả model miễn phí.
+
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)
 - Đã làm: …
@@ -77,7 +88,7 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 
 | Vai trò | Model slug | Ghi chú/giá |
 |---|---|---|
-| Chat (hội thoại) | _chưa chọn_ | |
-| Eval (chấm điểm) | _chưa chọn_ | |
-| STT | `openai/whisper-1` (dự kiến) | |
-| TTS + voice | `openai/gpt-4o-mini-tts-2025-12-15` / `alloy` (dự kiến) | |
+| Chat (hội thoại) | `nvidia/nemotron-3.5-super-vl:free` | \$0, ~1.17s khi tắt reasoning, 1M context |
+| Eval (chấm điểm) | `nvidia/nemotron-3-ultra-550b-a55b:free` | \$0, 550B MoE, nhận xét tiếng Việt chặt chẽ |
+| STT | `fish-audio/transcribe-2-pro:free` | \$0, hỗ trợ `verbose_json` word timestamps |
+| TTS + voice | `fish-audio/s3-pro:free` / `alloy` | \$0, trả MP3 trực tiếp (~540ms) |
