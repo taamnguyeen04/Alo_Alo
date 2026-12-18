@@ -16,6 +16,7 @@
     "lint:strict": "oxlint --deny-warnings",
     "format": "oxfmt --write . '!**/*.md' '!**/*.mdc' '!**/*.mdx' '!**/*.yml' '!**/*.yaml'",
     "format:check": "oxfmt --check . '!**/*.md' '!**/*.mdc' '!**/*.mdx' '!**/*.yml' '!**/*.yaml'",
+    "postinstall": "node scripts/copy-vad-assets.mjs",
     "prepare": "husky"
   },
   "dependencies": {
@@ -24,6 +25,8 @@
     "@base-ui/utils": "0.5.0",
     "@libsql/client": "^0.18.0",
     "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@ricky0123/vad-react": "^0.0.37",
+    "@ricky0123/vad-web": "^0.0.31",
     "@shadcn/helpers": "^0.2.0",
     "@shadcn/react": "^0.3.1",
     "@tabler/icons-react": "^3.52.0",
@@ -46,6 +49,7 @@
     "next-themes": "^0.4.6",
     "nextjs-toploader": "^3.9.17",
     "nuqs": "^2.10.3",
+    "onnxruntime-web": "^1.31.1",
     "postcss": "8.5.30",
     "react": "19.3.0",
     "react-day-picker": "^10.0.2",

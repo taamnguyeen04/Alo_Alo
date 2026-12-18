@@ -12,7 +12,7 @@
 | 1 | Đổi thương hiệu, điều hướng, khung route | ✅ Xong | 2026-12-18 |
 | 2 | Lớp AI server (OpenRouter) + Voice Lab | ✅ Xong | 2026-12-18 |
 | 3 | Dữ liệu SQLite + Drizzle, settings, profile | ✅ Xong | 2026-12-18 |
-| 4 | Voice Engine client | ⬜ Chưa | |
+| 4 | Voice Engine client | ✅ Xong | 2026-12-18 |
 | 5 | Chill Room + PiP | ⬜ Chưa | |
 | 6 | Interview Room | ⬜ Chưa | |
 | 7 | IELTS Room | ⬜ Chưa | |
@@ -84,6 +84,16 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Xây lớp Learner Profile (`src/features/profile/api/*` + `/api/profile`, cache mtime, tự tạo `content/profile.md` từ `profile.example.md`) và kích hoạt trình sửa Markdown trực tiếp ở `/dashboard/settings/profile`.
   - Xây theo dõi sử dụng theo ngày (`src/lib/usage.ts` theo giờ `Asia/Ho_Chi_Minh` + `/api/usage`).
   - Viết unit test tự migrate SQLite + settings + Vietnam date key (5 files / 11 tests pass), xác minh `typecheck`, `lint`, `test`, `build` (31 routes) pass.
+
+### GĐ 4 — Voice Engine phía client (2026-12-18)
+- Đã làm:
+  - Cài `@ricky0123/vad-react@0.0.37`, `@ricky0123/vad-web@0.0.31`, `onnxruntime-web@1.31.1`; tạo `scripts/copy-vad-assets.mjs` gắn vào `postinstall` copy 5 file VAD + 8 file ONNX WASM vào `public/vad/` (gitignored).
+  - Xây state machine thuần (`src/features/voice/engine/{types,machine}.ts`) hỗ trợ lọc ảo giác STT, pause VAD khi không đeo tai nghe, barge-in 300ms khi bật headphones, và gom đoạn `long-turn`.
+  - Xây bộ hooks dùng chung (`use-audio-player.ts` có hàng đợi prefetch + AnalyserNode + `stop()` tức thì, `use-mic-level.ts`, `use-vad.ts`, `use-voice-session.ts` hỗ trợ TTS tách câu theo stream, fallback nhập text, đếm ngược timer và HUD độ trễ).
+  - Xây bộ UI voice (`voice-orb`, `state-badge`, `live-caption`, `transcript-view`, `mic-button`, `session-toolbar`, `dev-latency-hud`) và tích hợp tab `Conversation (VAD)` với `EchoController` vào Voice Lab.
+  - Viết unit tests (`machine`, `metrics`, `sentence-split` — 8 files / 19 tests pass), xác minh `typecheck`, `lint`, `test`, `build` pass.
+- Quyết định:
+  - Dùng `VoiceOrb` dựa trên theme tokens CSS mượt 60fps (không phụ thuộc Three.js/WebGL) để tránh xung đột React 19 và đảm bảo render ổn định cả khi portal sang cửa sổ nổi Document PiP ở GĐ 5.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

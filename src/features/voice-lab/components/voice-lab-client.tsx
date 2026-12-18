@@ -16,8 +16,10 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { audioBlobToWav16k } from '@/features/voice/lib/wav';
+import { EchoConversationTab } from './echo-conversation-tab';
 
 interface HealthData {
   ok: boolean;
@@ -314,168 +316,181 @@ export function VoiceLabClient() {
         </CardContent>
       </Card>
 
-      <div className='grid gap-6 lg:grid-cols-2'>
-        {/* STT Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle className='flex items-center gap-2 text-base'>
-              <Icons.mic className='size-4' />
-              Speech-to-Text (STT)
-            </CardTitle>
-            <CardDescription>
-              Records mic audio, resamples to 16 kHz mono WAV and posts to /api/voice/stt.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className='space-y-4'>
-            <div className='flex flex-wrap items-center justify-between gap-3'>
-              <div className='flex items-center gap-2'>
-                {!recording ? (
-                  <Button onClick={startRecording} disabled={sttLoading}>
-                    {sttLoading ? (
+      <Tabs defaultValue='conversation' className='space-y-4'>
+        <TabsList>
+          <TabsTrigger value='conversation'>Conversation (VAD)</TabsTrigger>
+          <TabsTrigger value='manual'>Manual STT / TTS / Stream</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value='conversation'>
+          <EchoConversationTab />
+        </TabsContent>
+
+        <TabsContent value='manual' className='space-y-6'>
+          <div className='grid gap-6 lg:grid-cols-2'>
+            {/* STT Card */}
+            <Card>
+              <CardHeader>
+                <CardTitle className='flex items-center gap-2 text-base'>
+                  <Icons.mic className='size-4' />
+                  Speech-to-Text (STT)
+                </CardTitle>
+                <CardDescription>
+                  Records mic audio, resamples to 16 kHz mono WAV and posts to /api/voice/stt.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className='space-y-4'>
+                <div className='flex flex-wrap items-center justify-between gap-3'>
+                  <div className='flex items-center gap-2'>
+                    {!recording ? (
+                      <Button onClick={startRecording} disabled={sttLoading}>
+                        {sttLoading ? (
+                          <Icons.spinner className='mr-1.5 size-4 animate-spin' />
+                        ) : (
+                          <Icons.mic className='mr-1.5 size-4' />
+                        )}
+                        {sttLoading ? 'Transcribing...' : 'Record'}
+                      </Button>
+                    ) : (
+                      <Button variant='destructive' onClick={stopRecording}>
+                        <Icons.stop className='mr-1.5 size-4' />
+                        Stop & Transcribe
+                      </Button>
+                    )}
+                  </div>
+                  <div className='flex items-center gap-2'>
+                    <Switch
+                      id='stt-timestamps'
+                      checked={withTimestamps}
+                      onCheckedChange={setWithTimestamps}
+                    />
+                    <Label htmlFor='stt-timestamps' className='text-xs'>
+                      Word timestamps
+                    </Label>
+                  </div>
+                </div>
+
+                {sttError && <p className='text-destructive text-sm'>{sttError}</p>}
+
+                {sttResult && (
+                  <div className='bg-muted/50 space-y-2 rounded-lg border p-3 text-sm'>
+                    <p className='font-medium'>{sttResult.text || '(empty transcript)'}</p>
+                    <div className='text-muted-foreground flex flex-wrap gap-3 text-xs'>
+                      <span>Latency: {sttResult.ms} ms</span>
+                      {sttResult.durationSec !== undefined && (
+                        <span>Audio: {sttResult.durationSec.toFixed(2)} s</span>
+                      )}
+                      {sttResult.words && <span>Words: {sttResult.words.length}</span>}
+                      <span>Cost: ${(sttResult.costUsd ?? 0).toFixed(5)}</span>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* TTS Card */}
+            <Card>
+              <CardHeader>
+                <CardTitle className='flex items-center gap-2 text-base'>
+                  <Icons.volume className='size-4' />
+                  Text-to-Speech (TTS)
+                </CardTitle>
+                <CardDescription>
+                  Streams MP3 audio from /api/voice/tts and plays it directly in the browser.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className='space-y-4'>
+                <Textarea
+                  value={ttsText}
+                  onChange={(e) => setTtsText(e.target.value)}
+                  rows={3}
+                  placeholder='Type English text to synthesize...'
+                />
+                <div className='flex flex-wrap items-center gap-3'>
+                  <Select value={ttsVoice} onValueChange={(v) => v && setTtsVoice(v)}>
+                    <SelectTrigger className='w-36'>
+                      <SelectValue placeholder='Voice' />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {DEFAULT_VOICES.map((voice) => (
+                        <SelectItem key={voice} value={voice}>
+                          {voice}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Button onClick={handleSpeak} disabled={ttsLoading}>
+                    {ttsLoading ? (
                       <Icons.spinner className='mr-1.5 size-4 animate-spin' />
                     ) : (
-                      <Icons.mic className='mr-1.5 size-4' />
+                      <Icons.player className='mr-1.5 size-4' />
                     )}
-                    {sttLoading ? 'Transcribing...' : 'Record'}
+                    Speak
                   </Button>
-                ) : (
-                  <Button variant='destructive' onClick={stopRecording}>
-                    <Icons.stop className='mr-1.5 size-4' />
-                    Stop & Transcribe
-                  </Button>
-                )}
-              </div>
-              <div className='flex items-center gap-2'>
-                <Switch
-                  id='stt-timestamps'
-                  checked={withTimestamps}
-                  onCheckedChange={setWithTimestamps}
-                />
-                <Label htmlFor='stt-timestamps' className='text-xs'>
-                  Word timestamps
-                </Label>
-              </div>
-            </div>
-
-            {sttError && <p className='text-destructive text-sm'>{sttError}</p>}
-
-            {sttResult && (
-              <div className='bg-muted/50 space-y-2 rounded-lg border p-3 text-sm'>
-                <p className='font-medium'>{sttResult.text || '(empty transcript)'}</p>
-                <div className='text-muted-foreground flex flex-wrap gap-3 text-xs'>
-                  <span>Latency: {sttResult.ms} ms</span>
-                  {sttResult.durationSec !== undefined && (
-                    <span>Audio: {sttResult.durationSec.toFixed(2)} s</span>
+                  {ttsMeta && (
+                    <span className='text-muted-foreground text-xs'>
+                      {ttsMeta.ms} ms · {(ttsMeta.bytes / 1024).toFixed(1)} KB
+                    </span>
                   )}
-                  {sttResult.words && <span>Words: {sttResult.words.length}</span>}
-                  <span>Cost: ${(sttResult.costUsd ?? 0).toFixed(5)}</span>
                 </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* TTS Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle className='flex items-center gap-2 text-base'>
-              <Icons.volume className='size-4' />
-              Text-to-Speech (TTS)
-            </CardTitle>
-            <CardDescription>
-              Streams MP3 audio from /api/voice/tts and plays it directly in the browser.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className='space-y-4'>
-            <Textarea
-              value={ttsText}
-              onChange={(e) => setTtsText(e.target.value)}
-              rows={3}
-              placeholder='Type English text to synthesize...'
-            />
-            <div className='flex flex-wrap items-center gap-3'>
-              <Select value={ttsVoice} onValueChange={(v) => v && setTtsVoice(v)}>
-                <SelectTrigger className='w-36'>
-                  <SelectValue placeholder='Voice' />
-                </SelectTrigger>
-                <SelectContent>
-                  {DEFAULT_VOICES.map((voice) => (
-                    <SelectItem key={voice} value={voice}>
-                      {voice}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Button onClick={handleSpeak} disabled={ttsLoading}>
-                {ttsLoading ? (
-                  <Icons.spinner className='mr-1.5 size-4 animate-spin' />
-                ) : (
-                  <Icons.player className='mr-1.5 size-4' />
-                )}
-                Speak
-              </Button>
-              {ttsMeta && (
-                <span className='text-muted-foreground text-xs'>
-                  {ttsMeta.ms} ms · {(ttsMeta.bytes / 1024).toFixed(1)} KB
-                </span>
-              )}
-            </div>
-            {ttsError && <p className='text-destructive text-sm'>{ttsError}</p>}
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Echo Streaming Chat Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle className='flex items-center gap-2 text-base'>
-            <Icons.chat className='size-4' />
-            Echo LLM Stream
-            {chatMs !== null && <Badge variant='outline'>{chatMs} ms</Badge>}
-          </CardTitle>
-          <CardDescription>
-            Tests streaming text responses through /api/rooms/echo/reply.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className='space-y-4'>
-          <div className='bg-muted/30 max-h-60 space-y-2 overflow-y-auto rounded-lg border p-3'>
-            {messages.length === 0 ? (
-              <p className='text-muted-foreground text-sm'>
-                Send a short message to test streaming latency and conversational style.
-              </p>
-            ) : (
-              messages.map((m, idx) => (
-                <div
-                  key={`${m.role}-${idx}`}
-                  className={
-                    m.role === 'user'
-                      ? 'bg-primary text-primary-foreground ml-auto max-w-[80%] rounded-lg px-3 py-2 text-sm'
-                      : 'bg-background mr-auto max-w-[80%] rounded-lg border px-3 py-2 text-sm'
-                  }
-                >
-                  {m.content || '...'}
-                </div>
-              ))
-            )}
+                {ttsError && <p className='text-destructive text-sm'>{ttsError}</p>}
+              </CardContent>
+            </Card>
           </div>
-          <form onSubmit={handleEchoSend} className='flex gap-2'>
-            <Input
-              value={chatInput}
-              onChange={(e) => setChatInput(e.target.value)}
-              placeholder='Say something in English...'
-              disabled={chatLoading}
-            />
-            <Button type='submit' disabled={chatLoading}>
-              {chatLoading ? (
-                <Icons.spinner className='mr-1.5 size-4 animate-spin' />
-              ) : (
-                <Icons.send className='mr-1.5 size-4' />
-              )}
-              Send
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+
+          {/* Echo Streaming Chat Card */}
+          <Card>
+            <CardHeader>
+              <CardTitle className='flex items-center gap-2 text-base'>
+                <Icons.chat className='size-4' />
+                Echo LLM Stream
+                {chatMs !== null && <Badge variant='outline'>{chatMs} ms</Badge>}
+              </CardTitle>
+              <CardDescription>
+                Tests streaming text responses through /api/rooms/echo/reply.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className='space-y-4'>
+              <div className='bg-muted/30 max-h-60 space-y-2 overflow-y-auto rounded-lg border p-3'>
+                {messages.length === 0 ? (
+                  <p className='text-muted-foreground text-sm'>
+                    Send a short message to test streaming latency and conversational style.
+                  </p>
+                ) : (
+                  messages.map((m, idx) => (
+                    <div
+                      key={`${m.role}-${idx}`}
+                      className={
+                        m.role === 'user'
+                          ? 'bg-primary text-primary-foreground ml-auto max-w-[80%] rounded-lg px-3 py-2 text-sm'
+                          : 'bg-background mr-auto max-w-[80%] rounded-lg border px-3 py-2 text-sm'
+                      }
+                    >
+                      {m.content || '...'}
+                    </div>
+                  ))
+                )}
+              </div>
+              <form onSubmit={handleEchoSend} className='flex gap-2'>
+                <Input
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder='Say something in English...'
+                  disabled={chatLoading}
+                />
+                <Button type='submit' disabled={chatLoading}>
+                  {chatLoading ? (
+                    <Icons.spinner className='mr-1.5 size-4 animate-spin' />
+                  ) : (
+                    <Icons.send className='mr-1.5 size-4' />
+                  )}
+                  Send
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
