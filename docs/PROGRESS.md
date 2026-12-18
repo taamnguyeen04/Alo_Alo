@@ -19,7 +19,7 @@
 | 8 | Lịch sử, tiến bộ, từ vựng | ✅ Xong | 2026-12-18 |
 | 9 | Hoàn thiện | ✅ Xong | 2026-12-18 |
 | 10 | (tuỳ chọn) Chấm phát âm | ✅ Xong | 2026-12-18 |
-| 11 | (tuỳ chọn) Tauri | ⬜ Chưa | |
+| 11 | (tuỳ chọn) Tauri | ✅ Xong | 2026-12-18 |
 
 Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 
@@ -161,6 +161,19 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 - Cách test thủ công:
   - Vào `/dashboard/dev/voice-lab` → tab `Manual STT / TTS / Stream` → ghi âm 1 câu tiếng Anh → bấm **Assess Pronunciation** → bấm vào các từ được highlight để nghe phát âm chuẩn.
   - Làm 1 bài IELTS `Part 2 Cue Card Drill` → mở tab **Pronunciation** trong báo cáo kết quả.
+
+### GĐ 11 — Vỏ desktop Tauri v2 trên Windows (2026-12-18)
+- Đã làm:
+  - Tạo route không sidebar/header `/mini` (`src/app/mini/page.tsx`), chuyển hướng `/dashboard/chill?mini=1` → `/mini`, và nâng cấp `ChillMini` có nút `Start Speaking` khi `idle` + thanh kéo cửa sổ `data-tauri-drag-region` + gợi ý `Ctrl+Alt+Space` khi chạy trong Tauri.
+  - Tạo cầu nối `useTauriBridge` (`src/features/voice/hooks/use-tauri-bridge.ts`, chỉ kích hoạt khi `'__TAURI_INTERNALS__' in window`, hoàn toàn không ảnh hưởng trình duyệt thường) nhận event `alo:toggle-listen` để tự `start` / `resume` / `pause`, kèm unit test (`tauri-bridge.test.ts` — tổng 11 files / 29 tests pass).
+  - Khởi tạo dự án Tauri v2 mỏng tại `desktop/src-tauri/` (`Cargo.toml`, `tauri.conf.json`, `capabilities/default.json` cấp quyền tối thiểu cho `http://localhost:3000/*`, `lib.rs` + `main.rs`, trang chờ kết nối `desktop/dist/index.html`) tích hợp đủ 4 plugin:
+    - `tauri-plugin-global-shortcut` (`Ctrl+Alt+Space` toàn hệ thống Windows)
+    - System Tray (`Show / Hide`, `Toggle Listening`, `Open Full Dashboard`, `Autostart with Windows`, `Quit`; đóng `X` thu gọn xuống khay)
+    - `tauri-plugin-autostart` + `tauri-plugin-window-state` + `tauri-plugin-opener`
+  - Viết script `scripts/generate-desktop-icons.mjs` tạo bộ icon PNG/ICO nhận diện Alo Alo và launcher một cú nhấp `scripts/start-alo-desktop.ps1`.
+  - Biên dịch thành công bản release Windows `desktop/src-tauri/target/release/alo-alo-desktop.exe` bằng `cargo build --release` (0 lỗi, 0 warning), xác minh đầy đủ `typecheck`, `lint`, `test` (29/29 pass), `build` (44 routes) và kiểm thử `/mini` trên trình duyệt.
+- Cách test thủ công:
+  - Chạy `powershell -ExecutionPolicy Bypass -File .\scripts\start-alo-desktop.ps1` → cửa sổ nổi Alo Alo hiện trên cùng góc màn hình, thử bấm `Ctrl+Alt+Space` từ VS Code/Chrome và chuột phải biểu tượng trên System Tray.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

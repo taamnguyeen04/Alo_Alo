@@ -18,6 +18,7 @@ import { StateBadge } from '@/features/voice/components/state-badge';
 import { TranscriptView } from '@/features/voice/components/transcript-view';
 import { VoiceOrb } from '@/features/voice/components/voice-orb';
 import { useRoomShortcuts } from '@/features/voice/hooks/use-room-shortcuts';
+import { decideTauriToggleAction, useTauriBridge } from '@/features/voice/hooks/use-tauri-bridge';
 import { useVoiceSession } from '@/features/voice/hooks/use-voice-session';
 import { ChillController } from '../chill-controller';
 import { useDocumentPip } from '../pip/use-document-pip';
@@ -100,11 +101,11 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
     controller.setTopic(topic);
   };
 
-  const handleStart = async () => {
+  const handleStart = useCallback(async () => {
     setSummary(null);
     controller.setTopic(selectedTopic);
     await session.start();
-  };
+  }, [controller, selectedTopic, session]);
 
   const handleEnd = useCallback(async () => {
     pip.closePip();
@@ -120,6 +121,19 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
       void session.pause();
     }
   }, [session]);
+
+  const handleTauriToggle = useCallback(() => {
+    const action = decideTauriToggleAction(session.state);
+    if (action === 'start') {
+      void handleStart();
+    } else if (action === 'resume') {
+      void session.resume();
+    } else {
+      void session.pause();
+    }
+  }, [handleStart, session]);
+
+  const tauri = useTauriBridge({ onToggleListen: handleTauriToggle });
 
   const handleTogglePip = useCallback(() => {
     if (pip.supported) {
@@ -150,6 +164,9 @@ export function ChillRoom({ miniOnly = false }: ChillRoomProps) {
         volume={session.volume}
         caption={session.liveCaption}
         isMuted={session.isMuted}
+        loading={session.vadLoading}
+        isTauri={tauri.isTauri}
+        onStart={() => void handleStart()}
         onPauseOrResume={handlePauseOrResume}
         onToggleMute={() => session.toggleMute()}
         onEnd={() => void handleEnd()}

@@ -29,5 +29,5 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "plans", "references"]
+  "exclude": ["node_modules", "plans", "references", "desktop"]
 }

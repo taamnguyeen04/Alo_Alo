@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import PageContainer from '@/components/layout/page-container';
 import { ChillRoom } from '@/features/chill/components/chill-room';
 
@@ -11,10 +12,8 @@ type PageProps = {
 
 export default async function ChillRoomPage(props: PageProps) {
   const searchParams = await props.searchParams;
-  const isMini = searchParams.mini === '1';
-
-  if (isMini) {
-    return <ChillRoom miniOnly />;
+  if (searchParams.mini === '1') {
+    redirect('/mini');
   }
 
   return (

@@ -73,6 +73,12 @@ Tham số tuỳ chọn:
 - `-Rebuild`: chạy lại `bun run build` trước khi khởi động (dùng sau khi kéo code mới).
 - `-Port 3005`: đổi cổng server.
 
+**Chạy cửa sổ nổi Desktop (Tauri v2 — always-on-top + khay hệ thống + `Ctrl+Alt+Space`):**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-alo-desktop.ps1
+```
+*(Thêm `-Build` để build lại cả Next.js lẫn file thực thi `desktop\src-tauri\target\release\alo-alo-desktop.exe`. Khi đóng nút `X`, app thu gọn xuống System Tray; bấm `Ctrl+Alt+Space` ở bất kỳ phần mềm Windows nào để hiện cửa sổ và bật/tắt nghe.)*
+
 ### 4. Tạo shortcut ngoài Desktop Windows
 1. Chuột phải ngoài **Desktop → New → Shortcut**.
 2. Dán lệnh sau vào ô location:
@@ -91,6 +97,7 @@ Tham số tuỳ chọn:
 | `P` | Trong 3 phòng luyện nói | Tạm dừng / tiếp tục nghe (Pause / Resume) |
 | `Esc` | Trong 3 phòng luyện nói | Kết thúc phiên nói và tạo báo cáo (có hộp xác nhận) |
 | `Ctrl + Shift + P` | Chill Room | Mở / đóng cửa sổ nổi Picture-in-Picture |
+| `Ctrl + Alt + Space` | Toàn hệ thống Windows (Tauri Desktop) | Hiện cửa sổ nổi và bật / tắt nghe ngay lập tức |
 
 ## Kiểm tra chất lượng (Dev)
 

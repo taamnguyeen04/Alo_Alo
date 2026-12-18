@@ -59,5 +59,8 @@ next-env.d.ts
 /content/profile.md
 # generated VAD / onnxruntime assets (copied on postinstall)
 /public/vad/
+# Tauri desktop build artifacts
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/
 # template cleanup backups
 *.cleanup-backup

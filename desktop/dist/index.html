@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alo Alo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px;
+        background: #0a0a0a;
+        color: #fafafa;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        text-align: center;
+        user-select: none;
+      }
+      .title {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .hint {
+        font-size: 12px;
+        color: #a1a1aa;
+        line-height: 1.45;
+        max-width: 300px;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        background: #18181b;
+        border: 1px solid #27272a;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 11px;
+        color: #e4e4e7;
+      }
+      button {
+        margin-top: 4px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 6px;
+        border: 1px solid #3f3f46;
+        background: #18181b;
+        color: #fafafa;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #27272a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">Alo Alo Desktop</div>
+    <div id="status" class="hint">
+      Connecting to local server at <code>http://localhost:3000</code>...
+    </div>
+    <button type="button" onclick="checkServer()">Retry now</button>
+    <script>
+      const TARGET = 'http://localhost:3000/dashboard/chill?mini=1';
+      const HEALTH = 'http://localhost:3000/api/ai/health';
+      let attempts = 0;
+
+      async function checkServer() {
+        attempts += 1;
+        try {
+          await fetch(HEALTH, { mode: 'no-cors', cache: 'no-store' });
+          window.location.replace(TARGET);
+        } catch {
+          if (attempts >= 2) {
+            document.getElementById('status').innerHTML =
+              'Local server is not running yet. Start it with <code>bun run start</code> or <code>scripts\\start-alo-desktop.ps1</code>.';
+          }
+          setTimeout(checkServer, 900);
+        }
+      }
+
+      checkServer();
+    </script>
+  </body>
+</html>
