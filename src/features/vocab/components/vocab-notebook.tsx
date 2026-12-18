@@ -45,6 +45,7 @@ export function VocabNotebook() {
   const [newExample, setNewExample] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState({ term: '', meaning: '', example: '' });
+  const [pushingAnkiId, setPushingAnkiId] = useState<string | null>(null);
 
   // Spoken practice state
   const [practiceIdx, setPracticeIdx] = useState<number | null>(null);
@@ -100,6 +101,32 @@ export function VocabNotebook() {
     onSuccess: () => toast.success('Đã xóa từ.'),
     onSettled: () => void queryClient.invalidateQueries({ queryKey: ['vocab'] })
   });
+
+  const handlePushToAnki = async (item: VocabItem) => {
+    setPushingAnkiId(item.id);
+    try {
+      const res = await fetch('/api/anki/push-vocab', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          term: item.term,
+          meaning: item.meaning,
+          example: item.example || undefined,
+          tags: ['alo-vocab'],
+          withAudio: true
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || 'Không thể đẩy thẻ sang Anki.');
+      toast.success(
+        `Đã đẩy "${item.term}" sang deck "${data.deckName}"${data.hasAudio ? ' (kèm audio TTS)' : ''}.`
+      );
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Không thể kết nối tới AnkiConnect.');
+    } finally {
+      setPushingAnkiId(null);
+    }
+  };
 
   const evaluateSentence = async (word: VocabItem, sentence: string) => {
     setChecking(true);
@@ -478,6 +505,21 @@ export function VocabNotebook() {
                           </div>
                         ) : (
                           <div className='flex justify-end gap-1'>
+                            <Button
+                              size='icon'
+                              variant='ghost'
+                              className='size-7'
+                              aria-label={`Push ${item.term} to Anki`}
+                              title='Push to Anki Desktop (with TTS audio)'
+                              disabled={pushingAnkiId === item.id}
+                              onClick={() => void handlePushToAnki(item)}
+                            >
+                              {pushingAnkiId === item.id ? (
+                                <Icons.spinner className='size-3.5 animate-spin' />
+                              ) : (
+                                <Icons.cards className='size-3.5' />
+                              )}
+                            </Button>
                             <Button
                               size='icon'
                               variant='ghost'

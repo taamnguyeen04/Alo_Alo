@@ -78,6 +78,12 @@ if ($Build -or (-not (Test-Path $ReleaseExe) -and -not (Test-Path $DebugExe))) {
     Write-Host '[Alo Alo Desktop] Rust/Cargo not found. Install from https://rustup.rs first.' -ForegroundColor Red
     exit 1
   }
+  $RunningDesktop = Get-Process -Name 'alo-alo-desktop' -ErrorAction SilentlyContinue
+  if ($RunningDesktop) {
+    Write-Host '[Alo Alo Desktop] Stopping previous desktop instance before rebuild...' -ForegroundColor Yellow
+    $RunningDesktop | Stop-Process -Force
+    Start-Sleep -Milliseconds 400
+  }
   Write-Host '[Alo Alo Desktop] Compiling Tauri v2 release binary...' -ForegroundColor Cyan
   Push-Location $TauriDir
   try {

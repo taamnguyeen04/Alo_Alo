@@ -9,6 +9,7 @@ export const SETTINGS_SECTIONS = [
   { title: 'Profile', url: '/dashboard/settings/profile', icon: Icons.user },
   { title: 'Models & Voice', url: '/dashboard/settings/ai', icon: Icons.sparkles },
   { title: 'Mic & VAD', url: '/dashboard/settings/voice', icon: Icons.mic },
+  { title: 'Anki', url: '/dashboard/settings/anki', icon: Icons.cards },
   { title: 'General & Data', url: '/dashboard/settings/general', icon: Icons.settings },
   { title: 'Appearance', url: '/dashboard/settings/appearance', icon: Icons.palette }
 ] as const;

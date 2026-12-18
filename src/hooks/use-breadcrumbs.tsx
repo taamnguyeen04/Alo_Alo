@@ -34,6 +34,10 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
     { title: 'Progress', link: '/dashboard/overview' },
     { title: 'Vocabulary', link: '/dashboard/vocab' }
   ],
+  '/dashboard/anki': [
+    { title: 'Progress', link: '/dashboard/overview' },
+    { title: 'Anki Sprint', link: '/dashboard/anki' }
+  ],
   '/dashboard/dev/voice-lab': [
     { title: 'Dev', link: '/dashboard/dev/voice-lab' },
     { title: 'Voice Lab', link: '/dashboard/dev/voice-lab' }
@@ -49,6 +53,10 @@ const routeMapping: Record<string, BreadcrumbItem[]> = {
   '/dashboard/settings/voice': [
     { title: 'Settings', link: '/dashboard/settings' },
     { title: 'Mic & VAD', link: '/dashboard/settings/voice' }
+  ],
+  '/dashboard/settings/anki': [
+    { title: 'Settings', link: '/dashboard/settings' },
+    { title: 'Anki', link: '/dashboard/settings/anki' }
   ],
   '/dashboard/settings/general': [
     { title: 'Settings', link: '/dashboard/settings' },

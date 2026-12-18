@@ -176,6 +176,7 @@ export const Icons = {
   school: IconSchool,
   history: IconHistory,
   book: IconBook,
+  cards: IconStack2,
   pip: IconPictureInPicture,
   player: IconPlayerPlay,
   pause: IconPlayerPause,

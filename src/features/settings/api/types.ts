@@ -18,7 +18,20 @@ export const AppSettingsSchema = z.object({
   'feedback.language': z.enum(['vi', 'en']),
   'limits.dailyMinutes': z.number().int().min(5).max(480),
   'recordings.keep': z.boolean(),
-  'chill.proactiveMinutes': z.number().int().min(0).max(60)
+  'chill.proactiveMinutes': z.number().int().min(0).max(60),
+  'anki.enabled': z.boolean(),
+  'anki.url': z.url(),
+  'anki.deck': z.string().trim(),
+  'anki.filter': z.enum(['new_and_due', 'new', 'due', 'leech']),
+  'anki.intervalMinutes': z.number().int().min(5).max(180),
+  'anki.cardsPerSprint': z.number().int().min(5).max(100),
+  'anki.strictMode': z.boolean(),
+  'anki.autoPlayAudio': z.boolean(),
+  'anki.activeHoursStart': z.number().int().min(0).max(23),
+  'anki.activeHoursEnd': z.number().int().min(0).max(23),
+  'anki.pushModel': z.string().trim(),
+  'anki.pushFrontField': z.string().trim(),
+  'anki.pushBackField': z.string().trim()
 });
 
 export type AppSettings = z.infer<typeof AppSettingsSchema>;
@@ -45,5 +58,18 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   'feedback.language': 'vi',
   'limits.dailyMinutes': 60,
   'recordings.keep': false,
-  'chill.proactiveMinutes': 0
+  'chill.proactiveMinutes': 0,
+  'anki.enabled': false,
+  'anki.url': 'http://127.0.0.1:8765',
+  'anki.deck': '',
+  'anki.filter': 'new_and_due',
+  'anki.intervalMinutes': 15,
+  'anki.cardsPerSprint': 30,
+  'anki.strictMode': false,
+  'anki.autoPlayAudio': true,
+  'anki.activeHoursStart': 8,
+  'anki.activeHoursEnd': 23,
+  'anki.pushModel': 'Basic',
+  'anki.pushFrontField': 'Front',
+  'anki.pushBackField': 'Back'
 };

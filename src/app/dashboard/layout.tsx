@@ -4,6 +4,7 @@ import Header from '@/components/layout/header';
 import { InfoSidebar } from '@/components/layout/info-sidebar';
 import { InfobarProvider } from '@/components/ui/infobar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { AnkiWebScheduler } from '@/features/anki/components/anki-web-scheduler';
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { cookies } from 'next/headers';
@@ -57,6 +58,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </InfobarProvider>
         </SidebarInset>
       </SidebarProvider>
+      <AnkiWebScheduler />
     </KBar>
   );
 }

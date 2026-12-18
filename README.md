@@ -13,8 +13,9 @@
 Ngoài ra còn có:
 - **Overview** (`/dashboard/overview`): KPI luyện tập thật (phút nói tuần này, chuỗi ngày streak, band IELTS gần nhất, điểm phỏng vấn trung bình, chi phí tháng này), biểu đồ 14 ngày / xu hướng IELTS / điểm theo chủ đề AI, và Top 5 lỗi hay lặp lại.
 - **History** (`/dashboard/history`): Bảng lịch sử có lọc theo phòng & ngày, xem lại toàn bộ transcript, nghe lại bản ghi âm và mở lại báo cáo đánh giá.
-- **Vocabulary** (`/dashboard/vocab`): Sổ từ vựng tự gom từ các buổi học + chế độ **Spoken Practice** (nói một câu tiếng Anh dùng từ cần ôn để AI chấm và gợi ý câu tự nhiên hơn).
-- **Settings** (`/dashboard/settings/*`): Hồ sơ người học (`content/profile.md`), chọn model OpenRouter + giọng TTS có nút nghe thử, chọn micro + **Calibrate** tiếng ồn phòng 5 giây + ngưỡng VAD, cấu hình ngôn ngữ nhận xét / giới hạn phút/ngày / sao lưu JSON / xoá dữ liệu 2 bước, và chọn giao diện (Appearance).
+- **Vocabulary** (`/dashboard/vocab`): Sổ từ vựng tự gom từ các buổi học + chế độ **Spoken Practice** (nói một câu tiếng Anh dùng từ cần ôn để AI chấm) + nút **Push to Anki** (kèm audio MP3 TTS).
+- **Anki Study Sprint** (`/dashboard/anki` & `/anki-sprint`): Liên kết 2 chiều với **Anki Desktop** qua add-on **AnkiConnect** (`2055492159`). Hỗ trợ tự động bật cửa sổ nổi Tauri theo chu kỳ (mặc định **15 phút / 30 thẻ**), chấm `1–4` đồng bộ thẳng về Anki, tuỳ chọn nói câu kiểm tra phản xạ ngay trên thẻ và chế độ **Strict Focus Mode**.
+- **Settings** (`/dashboard/settings/*`): Hồ sơ người học (`content/profile.md`), chọn model OpenRouter + giọng TTS & chấm phát âm, chọn micro + **Calibrate** 5 giây, cấu hình **Anki & Auto Study Sprint**, ngôn ngữ nhận xét / sao lưu JSON / xoá dữ liệu 2 bước, và chọn giao diện (Appearance).
 
 ## Kiến trúc giọng nói & stack
 

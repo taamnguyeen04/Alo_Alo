@@ -32,7 +32,32 @@ export function PronunciationPanel({
   rerunning = false
 }: PronunciationPanelProps) {
   const [playingWord, setPlayingWord] = useState<string | null>(null);
+  const [pushingWord, setPushingWord] = useState<string | null>(null);
   const audioUrlRef = useRef<string | null>(null);
+
+  const handlePushWordToAnki = async (item: MispronouncedWord) => {
+    setPushingWord(item.word);
+    try {
+      const res = await fetch('/api/anki/push-vocab', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          term: item.word,
+          meaning: item.issue,
+          example: item.tip,
+          tags: ['alo-pronunciation'],
+          withAudio: true
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || 'Không đẩy được sang Anki.');
+      toast.success(`Đã đẩy "${item.word}" sang Anki (${data.deckName}) kèm audio chuẩn.`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Không kết nối được tới AnkiConnect.');
+    } finally {
+      setPushingWord(null);
+    }
+  };
 
   const playStandardPronunciation = async (word: string) => {
     const clean = word.trim();
@@ -239,12 +264,30 @@ export function PronunciationPanel({
                           </Badge>
                         )}
                       </div>
-                      <Badge
-                        variant={item.severity === 'high' ? 'destructive' : 'secondary'}
-                        className='text-[10px] uppercase'
-                      >
-                        {item.severity}
-                      </Badge>
+                      <div className='flex items-center gap-1'>
+                        <Button
+                          type='button'
+                          size='icon'
+                          variant='ghost'
+                          className='size-6'
+                          title='Push to Anki with TTS audio'
+                          aria-label={`Push ${item.word} to Anki`}
+                          disabled={pushingWord === item.word}
+                          onClick={() => void handlePushWordToAnki(item)}
+                        >
+                          {pushingWord === item.word ? (
+                            <Icons.spinner className='size-3 animate-spin' />
+                          ) : (
+                            <Icons.cards className='size-3' />
+                          )}
+                        </Button>
+                        <Badge
+                          variant={item.severity === 'high' ? 'destructive' : 'secondary'}
+                          className='text-[10px] uppercase'
+                        >
+                          {item.severity}
+                        </Badge>
+                      </div>
                     </div>
                     <p className='text-xs leading-relaxed'>{item.issue}</p>
                     <p className='text-muted-foreground text-xs leading-relaxed'>Tip: {item.tip}</p>

@@ -52,6 +52,13 @@ export const navGroups: NavGroup[] = [
         icon: 'book',
         shortcut: ['v', 'v'],
         items: []
+      },
+      {
+        title: 'Anki Sprint',
+        url: '/dashboard/anki',
+        icon: 'cards',
+        shortcut: ['a', 'a'],
+        items: []
       }
     ]
   },

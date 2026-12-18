@@ -20,6 +20,7 @@
 | 9 | Hoàn thiện | ✅ Xong | 2026-12-18 |
 | 10 | (tuỳ chọn) Chấm phát âm | ✅ Xong | 2026-12-18 |
 | 11 | (tuỳ chọn) Tauri | ✅ Xong | 2026-12-18 |
+| 12 | (mở rộng) Liên kết Anki & Auto Study Sprint | ✅ Xong | 2026-12-18 |
 
 Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 
@@ -174,6 +175,19 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Biên dịch thành công bản release Windows `desktop/src-tauri/target/release/alo-alo-desktop.exe` bằng `cargo build --release` (0 lỗi, 0 warning), xác minh đầy đủ `typecheck`, `lint`, `test` (29/29 pass), `build` (44 routes) và kiểm thử `/mini` trên trình duyệt.
 - Cách test thủ công:
   - Chạy `powershell -ExecutionPolicy Bypass -File .\scripts\start-alo-desktop.ps1` → cửa sổ nổi Alo Alo hiện trên cùng góc màn hình, thử bấm `Ctrl+Alt+Space` từ VS Code/Chrome và chuột phải biểu tượng trên System Tray.
+
+### GĐ 12 — Liên kết Anki & Auto Study Sprint (15 phút / 30 thẻ) (2026-12-18)
+- Đã làm:
+  - Xây client AnkiConnect v6 ở server (`src/lib/anki/client.ts` + `scheduler.ts`) cùng 5 route handler (`runtime = 'nodejs'`): `/api/anki/{status,sprint,answer,media,push-vocab}` (gọi cục bộ `http://127.0.0.1:8765`, không lỗi CORS, hỗ trợ phát lại audio `[sound:...]` gốc trong thẻ Anki hoặc fallback sang TTS cache).
+  - Mở rộng `AppSettingsSchema` thêm nhóm `anki.*` (`enabled`, `url`, `deck`, `filter`, `intervalMinutes` mặc định 15, `cardsPerSprint` mặc định 30, `strictMode`, `autoPlayAudio`, `activeHoursStart/End`, `pushModel/Front/Back`) và trang **Settings → Anki** (`/dashboard/settings/anki`) kèm hướng dẫn 3 bước cài AnkiConnect (`2055492159`).
+  - Xây giao diện **Anki Study Sprint** (`anki-sprint-runner.tsx`) chạy ở cả `/dashboard/anki` lẫn route không sidebar `/anki-sprint`: phím tắt nhanh `Space` lật thẻ, `1/2/3/4` đồng bộ trực tiếp `answerCards` về Anki (`Again` tự lặp lại cuối đợt), `R` nghe lại phát âm, nút **Speak** nói câu dùng từ đó để AI chấm ngay trên thẻ, nút **Snooze 5m** (ẩn khi bật **Strict Mode**).
+  - Bổ sung nút **Push to Anki** (kèm file MP3 TTS nhúng qua `storeMediaFile`) trong **Vocabulary** (`/dashboard/vocab`) và tab **Pronunciation** của báo cáo IELTS.
+  - Bổ sung bộ hẹn giờ tự động cả trên **Web** (`AnkiWebScheduler`) lẫn **Tauri v2 Desktop** (`desktop/src-tauri/src/lib.rs`: thread nền tự đọc cài đặt mỗi 20s, tới chu kỳ tự mở rộng cửa sổ `480×580` `alwaysOnTop` vào `/anki-sprint`, hoàn thành tự thu về Mini/Tray; thêm menu `Start Anki Sprint Now` và `Pause Anki Auto-Sprint` trên System Tray).
+  - Cập nhật `scripts/start-alo-desktop.ps1` tự đóng phiên bản desktop cũ khi chạy `-Build` để build lại `.exe` không bị Windows khoá file.
+  - Viết 6 unit tests mới (`src/lib/anki/__tests__/anki.test.ts` — tổng 12 files / 35 tests pass), `cargo check --release` (0 lỗi, 0 warning), `typecheck`, `lint`, `build` (52 routes) đều pass.
+- Cách test thủ công:
+  - Chạy `powershell -ExecutionPolicy Bypass -File .\scripts\start-alo-desktop.ps1 -Build` để cập nhật binary desktop mới.
+  - Mở Anki Desktop (đã cài AnkiConnect `2055492159`) → vào **Settings → Anki** chọn Deck, bật **Auto Study Sprint** (15m / 30 cards) → thử bấm **Start Anki Sprint Now** từ System Tray hoặc `/dashboard/anki`.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

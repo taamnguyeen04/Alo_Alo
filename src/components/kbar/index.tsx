@@ -53,6 +53,14 @@ export default function KBar({ children }: { children: React.ReactNode }) {
         perform: () => navigateTo('/dashboard/vocab')
       },
       {
+        id: 'quickAnkiSprint',
+        name: 'Start Anki Study Sprint',
+        keywords: 'anki flashcard sprint deck review 30 cards due new',
+        section: 'Quick Actions',
+        subtitle: 'Launch a synced Anki Desktop flashcard & speaking sprint',
+        perform: () => navigateTo('/dashboard/anki')
+      },
+      {
         id: 'quickConfigureAi',
         name: 'Configure AI Models & Voice',
         keywords: 'models openrouter llm stt tts voice speed',
