@@ -1,0 +1,94 @@
+[
+  {
+    "id": "ml-fundamentals",
+    "label": "ML Fundamentals",
+    "subtopics": [
+      "Bias-variance tradeoff",
+      "Regularization (L1/L2)",
+      "Cross-validation & leakage",
+      "Tree ensembles (XGBoost/RF)",
+      "Precision/Recall/ROC-AUC",
+      "Feature scaling & encoding"
+    ]
+  },
+  {
+    "id": "deep-learning",
+    "label": "Deep Learning",
+    "subtopics": [
+      "Backpropagation & vanishing gradients",
+      "Normalization (BatchNorm vs LayerNorm)",
+      "Optimizers (AdamW, LR schedules)",
+      "Dropout & weight decay",
+      "Residual connections",
+      "Loss functions"
+    ]
+  },
+  {
+    "id": "nlp-llms",
+    "label": "NLP & LLMs",
+    "subtopics": [
+      "Transformer self-attention & positional encoding",
+      "Tokenization (BPE)",
+      "Pre-training vs SFT vs RLHF/DPO",
+      "LoRA & QLoRA fine-tuning",
+      "KV cache & decoding (temperature/top-p)",
+      "Hallucination mitigation & evals"
+    ]
+  },
+  {
+    "id": "rag-agents",
+    "label": "RAG & Agents",
+    "subtopics": [
+      "Chunking & embedding selection",
+      "Hybrid search (BM25 + dense) & reranking",
+      "Vector DB indexing (HNSW/IVF)",
+      "RAG evaluation (faithfulness, recall)",
+      "Tool calling & ReAct loops",
+      "Agent memory, guardrails & failure recovery"
+    ]
+  },
+  {
+    "id": "computer-vision",
+    "label": "Computer Vision",
+    "subtopics": [
+      "CNNs vs Vision Transformers",
+      "Object detection (YOLO/DETR)",
+      "Segmentation & IoU/mAP",
+      "Data augmentation",
+      "Multimodal VLMs (CLIP)"
+    ]
+  },
+  {
+    "id": "mlops-deployment",
+    "label": "MLOps & Deployment",
+    "subtopics": [
+      "Model quantization (INT8/INT4/AWQ)",
+      "Serving engines (vLLM, TensorRT, batching)",
+      "Latency/throughput tradeoffs (TTFT, TPOT)",
+      "Data & model drift monitoring",
+      "CI/CD & A/B testing for ML"
+    ]
+  },
+  {
+    "id": "python-math",
+    "label": "Python & Math for ML",
+    "subtopics": [
+      "Probability & Bayes theorem",
+      "Matrix multiplication, SVD & cosine similarity",
+      "Gradient descent & convexity",
+      "NumPy/PyTorch vectorization & broadcasting",
+      "Async Python & memory profiling"
+    ]
+  },
+  {
+    "id": "data-engineering",
+    "label": "Data Engineering for ML",
+    "subtopics": [
+      "Dataset curation & deduplication",
+      "Handling imbalanced datasets",
+      "Feature stores & training-serving skew",
+      "Streaming vs batch pipelines",
+      "Synthetic data & labeling QA"
+    ]
+  }
+]

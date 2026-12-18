@@ -1,0 +1,41 @@
+[
+  {
+    "name": "LLM Engineer – Junior",
+    "config": {
+      "topics": ["nlp-llms", "rag-agents", "python-math"],
+      "level": "junior",
+      "questionTypes": ["concept", "practical"],
+      "questionCount": 6,
+      "strictness": "standard",
+      "feedbackLanguage": "vi",
+      "showPlanBeforeStart": false,
+      "customContext": {}
+    }
+  },
+  {
+    "name": "ML Fundamentals – Intern",
+    "config": {
+      "topics": ["ml-fundamentals", "deep-learning", "python-math"],
+      "level": "intern",
+      "questionTypes": ["concept", "behavioral"],
+      "questionCount": 5,
+      "strictness": "friendly",
+      "feedbackLanguage": "vi",
+      "showPlanBeforeStart": false,
+      "customContext": {}
+    }
+  },
+  {
+    "name": "RAG & Agents – Mid",
+    "config": {
+      "topics": ["rag-agents", "nlp-llms", "mlops-deployment"],
+      "level": "mid",
+      "questionTypes": ["practical", "system-design"],
+      "questionCount": 7,
+      "strictness": "strict",
+      "feedbackLanguage": "vi",
+      "showPlanBeforeStart": false,
+      "customContext": {}
+    }
+  }
+]

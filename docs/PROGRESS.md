@@ -14,7 +14,7 @@
 | 3 | Dữ liệu SQLite + Drizzle, settings, profile | ✅ Xong | 2026-12-18 |
 | 4 | Voice Engine client | ✅ Xong | 2026-12-18 |
 | 5 | Chill Room + PiP | ✅ Xong | 2026-12-18 |
-| 6 | Interview Room | ⬜ Chưa | |
+| 6 | Interview Room | ✅ Xong | 2026-12-18 |
 | 7 | IELTS Room | ⬜ Chưa | |
 | 8 | Lịch sử, tiến bộ, từ vựng | ⬜ Chưa | |
 | 9 | Hoàn thiện | ⬜ Chưa | |
@@ -102,6 +102,14 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Xây API phòng Chill: `/api/rooms/chill/reply` (kiểm tra giới hạn phút/ngày, stream text) và `/api/rooms/chill/summary` (chấm tóm tắt cuối buổi theo `ChillSummarySchema`, lưu `evaluations`, tự thêm `newWords` vào bảng `vocab`).
   - Xây `ChillController`, hook `useDocumentPip` (portal UI sang cửa sổ nổi 340×220, copy stylesheet + theme class, fallback trình duyệt không hỗ trợ), `ChillMini`, `TopicPicker` ("Surprise me"), `BusyToggle` (tắt hẳn track micro), `ChillSummaryView`, phím tắt `M`/`P`/`Ctrl+Shift+P`, tự kết thúc sau 5 phút im lặng, và hỗ trợ `?mini=1`.
   - Xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test` (19/19 pass), `build` (34 routes) pass.
+
+### GĐ 6 — Interview Room (phỏng vấn kiến thức AI) (2026-12-18)
+- Đã làm:
+  - Cài `unpdf@3.0.0`, tạo route `/api/uploads/extract-text` trích text CV dạng PDF/TXT/MD (tối đa 15k ký tự, không lưu file gốc).
+  - Tạo ngân hàng 8 chủ đề AI/ML (`content/interview/topics.json`) và 3 preset mẫu (`content/interview/presets.json`), cùng API `/api/presets` (+ `[id]`) tự seed.
+  - Xây schema Zod (`InterviewConfigSchema`, `QuestionPlanSchema`, `TurnDecisionSchema`, `InterviewReportSchema`), prompts (Phụ lục B.2/C.2) và 3 route `/api/rooms/interview/{plan,turn,evaluate}`.
+  - Xây `InterviewController` (giới hạn follow-up theo strictness, lệnh Hint/Skip/Repeat/Slower + nút `"I'm thinking..."`), form cấu hình dùng `useAppForm` (`/dashboard/interview`), phòng phỏng vấn (`/dashboard/interview/session/[id]`), và báo cáo 2 trục Kỹ thuật & Tiếng Anh (`/dashboard/interview/report/[id]`) kèm nút luyện lại câu điểm < 6.
+  - Xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test` (19/19 pass), `build` (39 routes) pass.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)
