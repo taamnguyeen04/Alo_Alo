@@ -8,7 +8,7 @@
 | GĐ | Tên | Trạng thái | Ngày xong |
 |---|---|---|---|
 | — | Khởi tạo repo + template Kiranism (đã dọn Clerk/Sentry/demo) + plan | ✅ Xong | 2026-12-18 |
-| 0 | Chuẩn bị máy và chạy template | ⬜ Chưa | |
+| 0 | Chuẩn bị máy và chạy template | ✅ Xong | 2026-12-18 |
 | 1 | Đổi thương hiệu, điều hướng, khung route | ⬜ Chưa | |
 | 2 | Lớp AI server (OpenRouter) + Voice Lab | ⬜ Chưa | |
 | 3 | Dữ liệu SQLite + Drizzle, settings, profile | ⬜ Chưa | |
@@ -34,6 +34,23 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 - `AGENTS.md`, `CLAUDE.md` gốc của template chuyển sang `docs/template/`. AGENTS.md mới là luật của dự án.
 
 ## Nhật ký giai đoạn
+
+### GĐ 0 — Chuẩn bị máy và chạy template (2026-12-18)
+- Đã làm:
+  - Giải nén `Alo_Alo.bundle` vào nhánh `main` tại `D:\Alo_Alo` (4 commit khởi tạo).
+  - Kiểm tra công cụ: Node `v24.11.1`, Git `2.51.1.windows.1`, cài đặt Bun `1.4.5` và chạy `bun install` (242 packages).
+  - Tạo `.env.local` từ `env.example.txt` (chưa điền `OPENROUTER_API_KEY` — chờ người dùng tự điền).
+  - Chạy `scripts\setup-references.ps1` clone đầy đủ 10 repo tham khảo vào `references/` (gitignored).
+  - Thêm `"references"` vào `exclude` của `tsconfig.json` để `tsc` và `next build` không quét thư mục tham khảo.
+  - Xác minh `bun run typecheck` (pass), `bun run lint` (0 errors, 9 warnings có sẵn của template), `bun run build` (pass, 17 routes), và mở `bun dev` kiểm tra dashboard + chuyển theme sáng/tối trên trình duyệt (không lỗi console).
+- Quyết định:
+  - Giữ lại block `nextjs-agent-rules` do `next dev` tự thêm vào `AGENTS.md` để giữ working tree sạch.
+  - Giữ nguyên file `Alo_Alo.bundle` (chưa xóa, không commit) chờ người dùng quyết định xóa hoặc di chuyển.
+- Nợ kỹ thuật / để sau:
+  - Người dùng cần điền `OPENROUTER_API_KEY` (có đặt credit limit) vào `.env.local` trước khi vào GĐ 2.
+  - Kiểm tra lại `bun run prepare` (husky) trong terminal mới khi `bun` đã có sẵn trong PATH.
+- Cách test thủ công:
+  - Chạy `bun dev`, mở `http://localhost:3000`, kiểm tra chuyển hướng sang `/dashboard/overview` và bấm nút đổi theme sáng/tối.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)
