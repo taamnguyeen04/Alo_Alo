@@ -16,7 +16,7 @@
 | 5 | Chill Room + PiP | ✅ Xong | 2026-12-18 |
 | 6 | Interview Room | ✅ Xong | 2026-12-18 |
 | 7 | IELTS Room | ✅ Xong | 2026-12-18 |
-| 8 | Lịch sử, tiến bộ, từ vựng | ⬜ Chưa | |
+| 8 | Lịch sử, tiến bộ, từ vựng | ✅ Xong | 2026-12-18 |
 | 9 | Hoàn thiện | ⬜ Chưa | |
 | 10 | (tuỳ chọn) Chấm phát âm | ⬜ Chưa | |
 | 11 | (tuỳ chọn) Tauri | ⬜ Chưa | |
@@ -118,6 +118,14 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Xây 3 API route (`/api/rooms/ielts/{start,turn,evaluate}`): chấm 4 tiêu chí kèm metric khách quan (WPM, pauses ≥ 1s, Part 2 duration), gắn nhãn low-confidence cho Pronunciation, tính band tổng trong `band.ts`, tự lưu `usefulExpressions` vào bảng `vocab`.
   - Xây `IeltsController` (Part 1 giới hạn 5 phút, Part 2 chuẩn bị 60s có ghi chú + nói `long-turn` 2:00 cảnh báo khi còn 15s + rounding-off, Part 3 có follow-up trung tính), lobby chọn Full Mock/Part 1/2/3, phòng thi và báo cáo band chi tiết.
   - Viết unit test `band-and-script.test.ts` (9 files / 22 tests pass), xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test`, `build` (42 routes) pass.
+
+### GĐ 8 — Lịch sử, tiến bộ, sổ từ vựng + xoá code demo (2026-12-18)
+- Đã làm:
+  - Xây trang **History** (`/dashboard/history`) dùng TanStack Table v9 + `nuqs` + React Query (lọc theo phòng, tiêu đề, khoảng ngày, sắp xếp, phân trang, giữ URL state) và **Session Detail** (`/dashboard/history/[id]`) tái dùng báo cáo Chill/Interview/IELTS kèm phát lại audio ghi âm và nút xoá.
+  - Thay toàn bộ **Overview** (`/dashboard/overview`) bằng số liệu SQLite thật (`src/features/progress/api/data.ts`): 5 KPI cards (phút nói tuần này, streak, IELTS band gần nhất, điểm Interview TB, chi phí tháng), 3 biểu đồ Recharts (phút nói 14 ngày theo phòng, đường band IELTS, điểm Interview theo chủ đề) và Top 5 lỗi lặp lại.
+  - Xây **Vocabulary** (`/dashboard/vocab` + `/api/vocab`, `/api/vocab/[id]`, `/api/vocab/review`): thêm/sửa/xoá/tìm kiếm từ mới và **chế độ ôn nói câu bằng giọng nói** (thu âm → STT → LLM chấm & gợi ý câu tự nhiên → tăng `reviewCount`).
+  - Xoá toàn bộ code demo của template (`products`, `users`, `ai-chat`, `overview` demo, `constants/mock-api*`, `@faker-js/faker`).
+  - Xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test` (22/22 pass), `build` (39 routes) pass.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

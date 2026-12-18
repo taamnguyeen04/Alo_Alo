@@ -1,5 +1,6 @@
-import { and, desc, eq, gte, lte, sql } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
+import { getHistorySessions } from '@/features/history/api/data';
 import { getDb, schema } from '@/lib/db/client';
 
 export const runtime = 'nodejs';
@@ -12,71 +13,17 @@ const CreateSessionSchema = z.object({
 
 export async function GET(request: Request) {
   try {
-    const db = await getDb();
     const { searchParams } = new URL(request.url);
-    const room = searchParams.get('room');
-    const search = searchParams.get('search')?.trim().toLowerCase();
-    const from = searchParams.get('from');
-    const to = searchParams.get('to');
-    const page = Math.max(1, Number(searchParams.get('page') ?? 1) || 1);
-    const limit = Math.min(100, Math.max(1, Number(searchParams.get('limit') ?? 20) || 20));
-
-    const conditions = [];
-    if (room === 'chill' || room === 'interview' || room === 'ielts') {
-      conditions.push(eq(schema.sessions.room, room));
-    }
-    if (from) {
-      const d = new Date(from);
-      if (!Number.isNaN(d.getTime())) conditions.push(gte(schema.sessions.startedAt, d));
-    }
-    if (to) {
-      const d = new Date(to);
-      if (!Number.isNaN(d.getTime())) conditions.push(lte(schema.sessions.startedAt, d));
-    }
-
-    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
-    const allRows = await db
-      .select()
-      .from(schema.sessions)
-      .where(whereClause)
-      .orderBy(desc(schema.sessions.startedAt));
-
-    const evalRows = await db
-      .select({
-        sessionId: schema.evaluations.sessionId,
-        overall: schema.evaluations.overall,
-        kind: schema.evaluations.kind
-      })
-      .from(schema.evaluations);
-
-    const evalBySession = new Map<string, { overall: number | null; kind: string }>();
-    for (const ev of evalRows) {
-      evalBySession.set(ev.sessionId, { overall: ev.overall, kind: ev.kind });
-    }
-
-    let enriched = allRows.map((row) => ({
-      ...row,
-      evaluationOverall: evalBySession.get(row.id)?.overall ?? null,
-      evaluationKind: evalBySession.get(row.id)?.kind ?? null
-    }));
-
-    if (search) {
-      enriched = enriched.filter(
-        (r) =>
-          (r.title ?? '').toLowerCase().includes(search) || r.room.toLowerCase().includes(search)
-      );
-    }
-
-    const total = enriched.length;
-    const offset = (page - 1) * limit;
-    const items = enriched.slice(offset, offset + limit);
-
-    return Response.json({
-      items,
-      total_items: total,
-      page,
-      limit
+    const result = await getHistorySessions({
+      page: Number(searchParams.get('page') ?? 1) || 1,
+      limit: Number(searchParams.get('limit') ?? 20) || 20,
+      search: searchParams.get('search') ?? undefined,
+      rooms: searchParams.get('rooms') ?? searchParams.get('room') ?? undefined,
+      from: searchParams.get('from') ?? undefined,
+      to: searchParams.get('to') ?? undefined,
+      sort: searchParams.get('sort') ?? undefined
     });
+    return Response.json(result);
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to list sessions';
     return Response.json({ error: { message } }, { status: 500 });

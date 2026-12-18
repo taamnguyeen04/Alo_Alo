@@ -10,10 +10,10 @@ import { getSortingStateParser } from '@/lib/data-table-parsers';
 export const searchParams = {
   page: parseAsInteger.withDefault(1),
   perPage: parseAsInteger.withDefault(10),
-  name: parseAsString,
-  gender: parseAsString,
-  category: parseAsString,
-  role: parseAsString,
+  title: parseAsString,
+  room: parseAsString,
+  from: parseAsString,
+  to: parseAsString,
   sort: getSortingStateParser().withDefault([])
 };
 
