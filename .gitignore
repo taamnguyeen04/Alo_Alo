@@ -49,3 +49,15 @@ next-env.d.ts
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+# ---- Alo_Alo ----
+# local database, recordings, caches
+/data/
+# reference repos (cloned by scripts/setup-references.*)
+/references/
+# personal learner profile
+/content/profile.md
+# generated VAD / onnxruntime assets (copied on postinstall)
+/public/vad/
+# template cleanup backups
+*.cleanup-backup
