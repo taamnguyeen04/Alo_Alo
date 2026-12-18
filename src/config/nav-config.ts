@@ -1,72 +1,56 @@
-import { NavGroup } from '@/types';
+import type { NavGroup } from '@/types';
 
-/**
- * Navigation configuration with RBAC support
- *
- * This configuration is used for both the sidebar navigation and Cmd+K bar.
- * Items are organized into groups, each rendered with a SidebarGroupLabel.
- *
- * RBAC Access Control:
- * Each navigation item can have an `access` property that controls visibility
- * based on permissions, plans, features, roles, and organization context.
- *
- * Examples:
- *
- * 1. Require organization:
- *    access: { requireOrg: true }
- *
- * 2. Require specific permission:
- *    access: { requireOrg: true, permission: 'org:teams:manage' }
- *
- * 3. Require specific plan:
- *    access: { plan: 'pro' }
- *
- * 4. Require specific feature:
- *    access: { feature: 'premium_access' }
- *
- * 5. Require specific role:
- *    access: { role: 'admin' }
- *
- * 6. Multiple conditions (all must be true):
- *    access: { requireOrg: true, permission: 'org:teams:manage', plan: 'pro' }
- *
- * Note: The `visible` function is deprecated but still supported for backward compatibility.
- * Use the `access` property for new items.
- */
+const isDev = process.env.NODE_ENV === 'development';
+
 export const navGroups: NavGroup[] = [
   {
-    label: 'Overview',
+    label: 'Practice',
     items: [
       {
-        title: 'Dashboard',
+        title: 'Chill Room',
+        url: '/dashboard/chill',
+        icon: 'coffee',
+        shortcut: ['c', 'c'],
+        items: []
+      },
+      {
+        title: 'Interview Room',
+        url: '/dashboard/interview',
+        icon: 'briefcase',
+        shortcut: ['i', 'i'],
+        items: []
+      },
+      {
+        title: 'IELTS Room',
+        url: '/dashboard/ielts',
+        icon: 'school',
+        shortcut: ['e', 'e'],
+        items: []
+      }
+    ]
+  },
+  {
+    label: 'Progress',
+    items: [
+      {
+        title: 'Overview',
         url: '/dashboard/overview',
         icon: 'dashboard',
-        isActive: false,
         shortcut: ['d', 'd'],
         items: []
       },
       {
-        title: 'Product',
-        url: '/dashboard/product',
-        icon: 'product',
-        shortcut: ['p', 'p'],
-        isActive: false,
+        title: 'History',
+        url: '/dashboard/history',
+        icon: 'history',
+        shortcut: ['h', 'h'],
         items: []
       },
       {
-        title: 'Users',
-        url: '/dashboard/users',
-        icon: 'teams',
-        shortcut: ['u', 'u'],
-        isActive: false,
-        items: []
-      },
-      {
-        title: 'AI Chat',
-        url: '/dashboard/ai-chat',
-        icon: 'sparkles',
-        shortcut: ['a', 'i'],
-        isActive: false,
+        title: 'Vocabulary',
+        url: '/dashboard/vocab',
+        icon: 'book',
+        shortcut: ['v', 'v'],
         items: []
       }
     ]
@@ -75,25 +59,22 @@ export const navGroups: NavGroup[] = [
     label: '',
     items: [
       {
-        title: 'Account',
-        url: '#',
-        icon: 'account',
-        isActive: true,
-        items: [
-          {
-            title: 'Settings',
-            url: '/dashboard/settings',
-            icon: 'settings',
-            shortcut: ['s', 's']
-          },
-          {
-            title: 'Login',
-            shortcut: ['l', 'l'],
-            url: '/',
-            icon: 'login'
-          }
-        ]
-      }
+        title: 'Settings',
+        url: '/dashboard/settings',
+        icon: 'settings',
+        shortcut: ['s', 's'],
+        items: []
+      },
+      ...(isDev
+        ? [
+            {
+              title: 'Voice Lab',
+              url: '/dashboard/dev/voice-lab',
+              icon: 'flask' as const,
+              items: []
+            }
+          ]
+        : [])
     ]
   }
 ];

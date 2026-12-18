@@ -5,7 +5,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   return (
     <PageContainer
       pageTitle='Settings'
-      pageDescription='Manage your profile, account and preferences.'
+      pageDescription='Configure your learner profile, AI models, voice pipeline and appearance.'
     >
       <div className='flex flex-col gap-6 lg:flex-row lg:gap-10'>
         <aside className='shrink-0 lg:w-48'>

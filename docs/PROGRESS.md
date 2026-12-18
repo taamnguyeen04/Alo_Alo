@@ -9,7 +9,7 @@
 |---|---|---|---|
 | — | Khởi tạo repo + template Kiranism (đã dọn Clerk/Sentry/demo) + plan | ✅ Xong | 2026-12-18 |
 | 0 | Chuẩn bị máy và chạy template | ✅ Xong | 2026-12-18 |
-| 1 | Đổi thương hiệu, điều hướng, khung route | ⬜ Chưa | |
+| 1 | Đổi thương hiệu, điều hướng, khung route | ✅ Xong | 2026-12-18 |
 | 2 | Lớp AI server (OpenRouter) + Voice Lab | ⬜ Chưa | |
 | 3 | Dữ liệu SQLite + Drizzle, settings, profile | ⬜ Chưa | |
 | 4 | Voice Engine client | ⬜ Chưa | |
@@ -51,6 +51,19 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Kiểm tra lại `bun run prepare` (husky) trong terminal mới khi `bun` đã có sẵn trong PATH.
 - Cách test thủ công:
   - Chạy `bun dev`, mở `http://localhost:3000`, kiểm tra chuyển hướng sang `/dashboard/overview` và bấm nút đổi theme sáng/tối.
+
+### GĐ 1 — Đổi thương hiệu, điều hướng, khung route (2026-12-18)
+- Đã làm:
+  - Đổi tên app thành **Alo Alo** (`package.json`, metadata ở `layout.tsx`/`dashboard/layout.tsx`, `src/app/icon.svg`, brand header trên `app-sidebar.tsx`, avatar `"Me"` trên header/footer).
+  - Thêm bộ icon speaking/voice vào registry `src/components/icons.tsx` (`mic`, `micOff`, `headphones`, `coffee`, `briefcase`, `school`, `history`, `book`, `pip`, `player`, `pause`, `stop`, `flask`...).
+  - Cấu trúc lại `src/config/nav-config.ts` (Practice: Chill/Interview/IELTS, Progress: Overview/History/Vocabulary, Settings + Voice Lab dev-only) kèm phím tắt kbar (`c c`, `i i`, `e e`, `d d`, `h h`, `v v`, `s s`).
+  - Redirect `/` và `/dashboard` về `/dashboard/chill`; tạo trang placeholder cho Chill, Interview, IELTS, History, Vocabulary, Voice Lab (dev-only) và Settings (`profile`, `ai`, `voice`, giữ `appearance`).
+  - Xoá `maintenance`, `FUNDING.yml`, `cta-github.tsx`, `settings/account`, `settings/notifications`, `scripts/cleanup*`, Docker/Vercel files, `docs/deployment.md`, và `Alo_Alo.bundle`.
+  - Xác minh `typecheck`, `lint` (0 errors), `build` (23 routes) pass.
+- Quyết định:
+  - Giữ lại route demo `product`, `users`, `ai-chat` (ẩn khỏi nav) đến GĐ 8 để tham khảo pattern data table.
+- Nợ kỹ thuật / để sau:
+  - Các trang phòng và settings mới hiện là placeholder, sẽ triển khai dần từ GĐ 2 → GĐ 9.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

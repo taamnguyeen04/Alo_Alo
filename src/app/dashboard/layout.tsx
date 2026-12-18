@@ -9,8 +9,8 @@ import type { CSSProperties } from 'react';
 import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
-  title: 'Next Shadcn Dashboard Starter',
-  description: 'Basic dashboard with Next.js and Shadcn',
+  title: 'Alo Alo',
+  description: 'Personal English speaking coach',
   robots: {
     index: false,
     follow: false

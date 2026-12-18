@@ -52,7 +52,26 @@ export default function AppSidebar() {
 
   return (
     <Sidebar collapsible='icon' variant='inset'>
-      <SidebarHeader className={railPadding} />
+      <SidebarHeader className={railPadding}>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size='lg'
+              render={<Link href='/dashboard/chill' aria-label='Alo Alo' />}
+              tooltip='Alo Alo'
+              className='hover:bg-sidebar-accent/40'
+            >
+              <div className='bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-lg'>
+                <Icons.logo className='size-4' />
+              </div>
+              <div className='grid flex-1 text-left text-sm leading-tight'>
+                <span className='truncate font-semibold'>Alo Alo</span>
+                <span className='text-muted-foreground truncate text-xs'>Speaking Coach</span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
       <SidebarContent className='overflow-x-hidden'>
         {filteredGroups.map((group) => (
           <SidebarGroup key={group.label || 'ungrouped'} className={railPadding}>
@@ -256,8 +275,10 @@ function NavUser() {
               />
             }
           >
-            <Icons.account />
-            <span className='truncate'>Account</span>
+            <div className='bg-primary/15 text-primary flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold'>
+              Me
+            </div>
+            <span className='truncate'>Me</span>
             <Icons.chevronsUpDown className='text-muted-foreground ml-auto size-4' />
           </DropdownMenuTrigger>
           {/* Desktop: opens to the right, bottom edge aligned with the content panel
@@ -271,7 +292,7 @@ function NavUser() {
             alignOffset={isMobile ? 0 : -8}
           >
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Account</DropdownMenuLabel>
+              <DropdownMenuLabel>Personal</DropdownMenuLabel>
               <DropdownMenuItem onClick={() => router.push('/dashboard/settings')}>
                 <Icons.settings />
                 Settings
