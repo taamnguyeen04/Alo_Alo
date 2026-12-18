@@ -11,7 +11,7 @@
 | 0 | Chuẩn bị máy và chạy template | ✅ Xong | 2026-12-18 |
 | 1 | Đổi thương hiệu, điều hướng, khung route | ✅ Xong | 2026-12-18 |
 | 2 | Lớp AI server (OpenRouter) + Voice Lab | ✅ Xong | 2026-12-18 |
-| 3 | Dữ liệu SQLite + Drizzle, settings, profile | ⬜ Chưa | |
+| 3 | Dữ liệu SQLite + Drizzle, settings, profile | ✅ Xong | 2026-12-18 |
 | 4 | Voice Engine client | ⬜ Chưa | |
 | 5 | Chill Room + PiP | ⬜ Chưa | |
 | 6 | Interview Room | ⬜ Chưa | |
@@ -75,6 +75,15 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
 - Quyết định:
   - Chốt stack mặc định 100% miễn phí (`$0`) đã benchmark thực tế: Chat `nvidia/nemotron-3.5-super-vl:free` (tắt `reasoning` để đạt ~1.1 s), Eval `nvidia/nemotron-3-ultra-550b-a55b:free`, STT `fish-audio/transcribe-2-pro:free` (hỗ trợ `verbose_json` word timestamps, tự lọc `<|speaker:N|>`), TTS `fish-audio/s3-pro:free` (`voice: alloy`, MP3 ~540 ms).
   - `generateStructured` hỗ trợ fallback 2 bước (`Output.object` → JSON-only + `schema.parse`) để ổn định với cả model miễn phí.
+
+### GĐ 3 — Lớp dữ liệu (SQLite + Drizzle), settings, profile (2026-12-18)
+- Đã làm:
+  - Cài `drizzle-orm@0.45.4`, `@libsql/client@0.18.0`, `drizzle-kit@0.31.11`, thêm `drizzle.config.ts` và script `db:generate`/`db:studio`.
+  - Định nghĩa đủ 7 bảng SQLite (`sessions`, `turns`, `evaluations`, `vocab`, `presets`, `settings`, `usage_daily`) trong `src/lib/db/schema.ts`, sinh migration `src/lib/db/migrations/0000_*.sql`, tự tạo `data/` và tự migrate 1 lần qua singleton `getDb()` trong `src/lib/db/client.ts`.
+  - Xây lớp Settings (`src/features/settings/api/{types,data,service,queries}.ts` + `/api/settings`) với Zod schema đầy đủ, tự động ghi đè cấu hình env trong `getAiConfig()`.
+  - Xây lớp Learner Profile (`src/features/profile/api/*` + `/api/profile`, cache mtime, tự tạo `content/profile.md` từ `profile.example.md`) và kích hoạt trình sửa Markdown trực tiếp ở `/dashboard/settings/profile`.
+  - Xây theo dõi sử dụng theo ngày (`src/lib/usage.ts` theo giờ `Asia/Ho_Chi_Minh` + `/api/usage`).
+  - Viết unit test tự migrate SQLite + settings + Vietnam date key (5 files / 11 tests pass), xác minh `typecheck`, `lint`, `test`, `build` (31 routes) pass.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

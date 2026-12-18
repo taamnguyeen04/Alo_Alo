@@ -82,7 +82,17 @@ export function getEnv(): ParsedEnv {
 
 export async function getAiConfig(): Promise<AiRuntimeConfig> {
   const env = getEnv();
-  const overrides = overrideLoader ? await overrideLoader().catch(() => null) : null;
+  let overrides: AiSettingsOverrides | null = null;
+  if (overrideLoader) {
+    overrides = await overrideLoader().catch(() => null);
+  } else if (!process.env.VITEST) {
+    try {
+      const { getAiSettingsOverrides } = await import('@/features/settings/api/data');
+      overrides = await getAiSettingsOverrides();
+    } catch {
+      overrides = null;
+    }
+  }
 
   const chatModel = overrides?.chatModel || env.OPENROUTER_CHAT_MODEL;
   return {
