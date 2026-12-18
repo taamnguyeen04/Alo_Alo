@@ -1,0 +1,11 @@
+{
+  "intro": "Good day. This is the IELTS Speaking mock test. Let us begin.",
+  "askName": "Could you please tell me your full name and what I should call you?",
+  "part1Start": "Thank you. In this first part, I am going to ask you some questions about yourself.",
+  "part1Transition": "Now let us move on to talk about",
+  "part2Intro": "Thank you. Now I am going to give you a topic, and I would like you to talk about it for one to two minutes. Before you talk, you have one minute to think about what you are going to say, and you can make some notes if you wish.",
+  "part2SpeakNow": "All right, remember you have one to two minutes for this, so do not worry if I stop you. Can you start speaking now, please?",
+  "part2Stop": "Thank you. That is two minutes.",
+  "part3Intro": "We have been talking about your Part 2 topic, and now I would like to ask you a few more general questions related to this.",
+  "ending": "Thank you very much. That is the end of the Speaking test."
+}

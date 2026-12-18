@@ -1,0 +1,224 @@
+[
+  {
+    "id": "work-or-study",
+    "topic": "Work or Studies",
+    "core": true,
+    "questions": [
+      "Do you currently work or are you a student?",
+      "What subject or field are you focusing on right now, and why did you choose it?",
+      "What part of your daily study or work routine do you find most interesting?",
+      "Is there anything about your work or studies that you find particularly challenging?"
+    ]
+  },
+  {
+    "id": "hometown-home",
+    "topic": "Hometown and Accommodation",
+    "core": true,
+    "questions": [
+      "Where is your hometown located, and what is it like to live there?",
+      "Do you live in a house or an apartment at the moment?",
+      "Which room in your home do you spend the most time in, and why?",
+      "Has your neighborhood changed much over the last few years?"
+    ]
+  },
+  {
+    "id": "morning-routine",
+    "topic": "Morning Routines",
+    "questions": [
+      "What is the first thing you usually do after waking up?",
+      "Do you prefer waking up early or staying up late at night?",
+      "Is your morning routine on weekends very different from weekdays?",
+      "Do you think having a consistent morning routine helps you be more productive?"
+    ]
+  },
+  {
+    "id": "coffee-tea",
+    "topic": "Coffee and Tea",
+    "questions": [
+      "Do you prefer drinking coffee or tea during the day?",
+      "How often do you visit coffee shops with friends or to study?",
+      "Do people in your country usually offer tea or coffee to guests?",
+      "Did you enjoy the same hot drinks when you were younger?"
+    ]
+  },
+  {
+    "id": "technology-daily",
+    "topic": "Daily Technology",
+    "questions": [
+      "Which electronic device do you rely on most every day?",
+      "How has technology changed the way you organize your tasks?",
+      "Do you ever feel like taking a short break from screens?",
+      "What new piece of technology would you like to learn how to use better?"
+    ]
+  },
+  {
+    "id": "reading-habits",
+    "topic": "Reading",
+    "questions": [
+      "Do you enjoy reading books or articles in your free time?",
+      "Do you prefer reading on paper or on a digital screen?",
+      "What kinds of topics usually catch your attention when you read?",
+      "Do you think children today read less than previous generations?"
+    ]
+  },
+  {
+    "id": "music-listening",
+    "topic": "Music",
+    "questions": [
+      "What style of music do you listen to most often?",
+      "When do you usually like to play music during the day?",
+      "Have your tastes in music changed since you were a teenager?",
+      "Would you like to learn to play a musical instrument in the future?"
+    ]
+  },
+  {
+    "id": "public-transport",
+    "topic": "Getting Around",
+    "questions": [
+      "How do you usually travel around your city?",
+      "Do you prefer using public transport or your own vehicle?",
+      "What makes commuting pleasant or frustrating where you live?",
+      "How do you usually pass the time during a long journey?"
+    ]
+  },
+  {
+    "id": "weather-seasons",
+    "topic": "Weather and Seasons",
+    "questions": [
+      "What kind of weather do you enjoy the most?",
+      "Does the weather often affect your mood or daily plans?",
+      "What do people in your area usually do when it rains heavily?",
+      "Would you like to live in a place with four distinct seasons?"
+    ]
+  },
+  {
+    "id": "cooking-food",
+    "topic": "Cooking and Meals",
+    "questions": [
+      "Do you enjoy cooking at home, or do you prefer eating out?",
+      "What is a simple meal that you know how to make well?",
+      "Are family dinners still common in your country?",
+      "Would you like to learn how to cook dishes from another culture?"
+    ]
+  },
+  {
+    "id": "parks-nature",
+    "topic": "Parks and Nature",
+    "questions": [
+      "How often do you spend time in parks or green spaces?",
+      "What activities do people usually do in public parks in your city?",
+      "Do you think cities need more trees and natural spaces?",
+      "Do you prefer relaxing near the sea or in the mountains?"
+    ]
+  },
+  {
+    "id": "friends-socializing",
+    "topic": "Friends",
+    "questions": [
+      "Do you prefer having a few close friends or a large circle of acquaintances?",
+      "How do you usually spend time when you meet up with friends?",
+      "Is it easy for you to stay in touch with friends who live far away?",
+      "What qualities do you value most in a good friend?"
+    ]
+  },
+  {
+    "id": "movies-cinema",
+    "topic": "Films and Cinema",
+    "questions": [
+      "How often do you watch movies?",
+      "Do you prefer watching films at a cinema or streaming them at home?",
+      "What genres of movies do you enjoy the most?",
+      "Do you like talking about a film with others right after watching it?"
+    ]
+  },
+  {
+    "id": "sports-exercise",
+    "topic": "Exercise and Fitness",
+    "questions": [
+      "What kinds of physical exercise do you do regularly?",
+      "Do you prefer exercising alone or with other people?",
+      "What sports are most popular in your country?",
+      "What stops some busy people from exercising as much as they should?"
+    ]
+  },
+  {
+    "id": "shopping-habits",
+    "topic": "Shopping",
+    "questions": [
+      "Do you prefer shopping online or visiting physical stores?",
+      "What kinds of items do you enjoy shopping for?",
+      "Do you usually compare prices carefully before buying something?",
+      "Have your shopping habits changed much in recent years?"
+    ]
+  },
+  {
+    "id": "photography",
+    "topic": "Taking Photos",
+    "questions": [
+      "Do you like taking photographs with your phone or a camera?",
+      "What kinds of moments do you usually like to capture?",
+      "Do you often look back at old photos you have taken?",
+      "Do you think people take too many photos instead of enjoying the moment?"
+    ]
+  },
+  {
+    "id": "time-management",
+    "topic": "Managing Time",
+    "questions": [
+      "How do you keep track of your daily schedule and deadlines?",
+      "Are you usually on time when meeting friends or attending classes?",
+      "What tends to distract you most when you are trying to focus?",
+      "Do you think people today are busier than in the past?"
+    ]
+  },
+  {
+    "id": "languages",
+    "topic": "Learning Languages",
+    "questions": [
+      "What languages can you speak, and which one are you practicing now?",
+      "Which part of learning a foreign language is hardest for you?",
+      "How do you usually practice speaking outside of formal classes?",
+      "Why do you think learning another language is useful today?"
+    ]
+  },
+  {
+    "id": "weekends",
+    "topic": "Weekends",
+    "questions": [
+      "How do you usually spend a typical weekend?",
+      "Do you like planning your weekend in advance or deciding spontaneously?",
+      "Do you ever have to study or work on weekends?",
+      "What makes a weekend feel truly refreshing for you?"
+    ]
+  },
+  {
+    "id": "gifts",
+    "topic": "Giving Gifts",
+    "questions": [
+      "Do you enjoy choosing gifts for other people?",
+      "On what occasions do people in your country usually exchange gifts?",
+      "Do you prefer giving practical gifts or sentimental ones?",
+      "Can you remember a thoughtful gift you received recently?"
+    ]
+  },
+  {
+    "id": "sleep-rest",
+    "topic": "Sleep and Rest",
+    "questions": [
+      "How many hours of sleep do you usually get each night?",
+      "Do you ever take short naps during the afternoon?",
+      "What helps you fall asleep quickly after a stressful day?",
+      "Do you notice a big difference in your focus when you sleep poorly?"
+    ]
+  },
+  {
+    "id": "social-media",
+    "topic": "Online Communities",
+    "questions": [
+      "Which websites or online platforms do you visit most frequently?",
+      "Do you use social media more for entertainment or for learning?",
+      "How much time do you think you spend online on an average day?",
+      "Do you prefer reading comments or actively posting your own thoughts?"
+    ]
+  }
+]

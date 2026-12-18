@@ -1,0 +1,381 @@
+[
+  {
+    "id": "useful-skill-learned",
+    "cueCard": {
+      "title": "Describe a practical skill you learned outside of school or university.",
+      "bullets": [
+        "what the skill is",
+        "how and why you decided to learn it",
+        "what difficulties you faced while practicing it"
+      ],
+      "explain": "and explain how this skill has been helpful in your life."
+    },
+    "roundingOff": [
+      "Would you like to teach this skill to someone else one day?",
+      "Do you still practice it regularly?"
+    ],
+    "part3": [
+      {
+        "theme": "Self-directed learning",
+        "questions": [
+          "Why do many young adults prefer learning practical skills online instead of attending traditional classes?",
+          "What skills do you think will be most valuable in the workplace ten years from now?",
+          "Should schools spend more time teaching practical life skills alongside academic subjects?",
+          "How can people stay motivated when teaching themselves a difficult subject?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "helpful-technology",
+    "cueCard": {
+      "title": "Describe a piece of software or technology that saves you a lot of time.",
+      "bullets": [
+        "what the tool or technology is",
+        "how you first discovered it",
+        "how you use it in your daily routine"
+      ],
+      "explain": "and explain why it makes such a big difference to your productivity."
+    },
+    "roundingOff": ["Have you recommended this tool to your friends or colleagues?"],
+    "part3": [
+      {
+        "theme": "Automation and society",
+        "questions": [
+          "Do you think automation and AI actually give people more free time, or do they raise expectations at work?",
+          "Why do some older generations hesitate to adopt new digital tools?",
+          "What are the risks of relying too heavily on software for everyday decisions?",
+          "How should governments prepare workers whose jobs may be transformed by AI?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "challenging-project",
+    "cueCard": {
+      "title": "Describe a challenging project or task you completed successfully.",
+      "bullets": [
+        "what the project was about",
+        "who you worked with or whether you did it alone",
+        "what obstacles came up along the way"
+      ],
+      "explain": "and explain how you felt after finishing it."
+    },
+    "roundingOff": ["Would you approach a similar project differently next time?"],
+    "part3": [
+      {
+        "theme": "Teamwork and problem-solving",
+        "questions": [
+          "What makes a team project succeed rather than fall behind schedule?",
+          "Do you think people learn more from working independently or collaborating in a group?",
+          "How important is it for leaders to admit mistakes during a difficult project?",
+          "Why do some people avoid taking on ambitious tasks?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "favorite-study-place",
+    "cueCard": {
+      "title": "Describe a quiet or inspiring place where you like to work or study.",
+      "bullets": [
+        "where this place is located",
+        "what it looks and feels like",
+        "how often you go there"
+      ],
+      "explain": "and explain why this environment helps you concentrate."
+    },
+    "roundingOff": ["Do many other people know about this place?"],
+    "part3": [
+      {
+        "theme": "Work environments and remote work",
+        "questions": [
+          "How has remote work changed what people expect from their homes and neighborhoods?",
+          "Do open-plan offices help collaboration or mainly create distractions?",
+          "Why do many people focus better in a noisy cafe than in a completely silent room?",
+          "Do you think public libraries will remain important in the digital age?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "memorable-trip",
+    "cueCard": {
+      "title": "Describe a memorable short trip you took to another city or region.",
+      "bullets": [
+        "where you went and who went with you",
+        "what activities you did there",
+        "anything unexpected that happened"
+      ],
+      "explain": "and explain why this trip stayed in your memory."
+    },
+    "roundingOff": ["Would you like to visit that place again in the future?"],
+    "part3": [
+      {
+        "theme": "Tourism and local culture",
+        "questions": [
+          "How can popular tourist destinations protect their local culture while welcoming visitors?",
+          "Why do some people prefer traveling slowly to one place instead of visiting many landmarks quickly?",
+          "What positive and negative impacts does domestic tourism have on small towns?",
+          "Has social media changed the reasons why young people choose travel destinations?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inspiring-person",
+    "cueCard": {
+      "title": "Describe someone who inspired you to improve yourself.",
+      "bullets": [
+        "who this person is and how you know about them",
+        "what qualities or achievements stand out to you",
+        "how they influenced your mindset or habits"
+      ],
+      "explain": "and explain why you admire this person."
+    },
+    "roundingOff": ["Do you often share their advice or story with others?"],
+    "part3": [
+      {
+        "theme": "Role models and influence",
+        "questions": [
+          "Who tends to have a stronger influence on teenagers today: parents, teachers, or online creators?",
+          "Do public figures have a responsibility to set a good example for young audiences?",
+          "Why do stories of overcoming failure inspire people more than stories of effortless success?",
+          "Can competition between peers motivate people positively, or does it mostly create stress?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "good-advice",
+    "cueCard": {
+      "title": "Describe a useful piece of advice you received from someone.",
+      "bullets": [
+        "when and from whom you received the advice",
+        "what situation you were dealing with",
+        "what the advice actually was"
+      ],
+      "explain": "and explain whether you followed it and what happened."
+    },
+    "roundingOff": ["Do people often come to you for advice as well?"],
+    "part3": [
+      {
+        "theme": "Decision-making and guidance",
+        "questions": [
+          "Why do people sometimes ignore good advice even when they know it makes sense?",
+          "When making major career choices, is it better to consult family or industry mentors?",
+          "How has the internet changed where people turn when they face personal or professional dilemmas?",
+          "Do you think making mistakes is necessary before people truly appreciate advice?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interesting-talk-video",
+    "cueCard": {
+      "title": "Describe an interesting lecture, podcast, or video you watched recently.",
+      "bullets": ["what the topic was", "where you found it", "what key idea caught your interest"],
+      "explain": "and explain why you found it thought-provoking."
+    },
+    "roundingOff": ["Did you look up more information on the topic afterward?"],
+    "part3": [
+      {
+        "theme": "Information and media literacy",
+        "questions": [
+          "How can viewers tell whether educational content online is accurate and trustworthy?",
+          "Why have short-form videos become so dominant compared to long-form reading?",
+          "What makes a speaker engaging when explaining complex technical ideas to a general audience?",
+          "Do you think podcasts and online talks could eventually replace university lectures?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "local-dish",
+    "cueCard": {
+      "title": "Describe a traditional dish from your country that you enjoy.",
+      "bullets": [
+        "what the dish is and its main ingredients",
+        "when or where you usually eat it",
+        "how it is prepared or served"
+      ],
+      "explain": "and explain why you would introduce it to a foreign visitor."
+    },
+    "roundingOff": ["Have you ever tried making this dish yourself?"],
+    "part3": [
+      {
+        "theme": "Food culture and globalization",
+        "questions": [
+          "How has globalization affected traditional eating habits in major cities?",
+          "Why do people often feel nostalgic about the food they grew up eating?",
+          "Do you think fast food and delivery apps are making home cooking less common?",
+          "How important is food in promoting a country's image internationally?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "healthy-habit",
+    "cueCard": {
+      "title": "Describe a healthy habit you developed or would like to maintain.",
+      "bullets": [
+        "what the habit is",
+        "how you started building it",
+        "how it fits into your weekly schedule"
+      ],
+      "explain": "and explain what benefits you notice from keeping this habit."
+    },
+    "roundingOff": ["Is it hard to keep up with this habit during busy weeks?"],
+    "part3": [
+      {
+        "theme": "Health and modern lifestyles",
+        "questions": [
+          "Why do many office workers struggle to maintain healthy habits despite knowing the benefits?",
+          "Should employers do more to support the physical and mental health of their staff?",
+          "How effective are fitness apps and wearables at helping people change long-term behavior?",
+          "Do you think governments should focus more on preventive health education than medical treatment?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "helpful-mistake",
+    "cueCard": {
+      "title": "Describe a mistake you made that taught you an important lesson.",
+      "bullets": [
+        "when it happened and what went wrong",
+        "how you realized the mistake",
+        "how you fixed or handled the situation"
+      ],
+      "explain": "and explain what you learned from the experience."
+    },
+    "roundingOff": ["Has that lesson helped you avoid similar issues since then?"],
+    "part3": [
+      {
+        "theme": "Failure and resilience",
+        "questions": [
+          "Why are many students afraid of making mistakes in front of classmates?",
+          "How should teachers or managers respond when someone makes an honest mistake?",
+          "In what fields is experimenting and failing acceptable, and where must mistakes be minimized?",
+          "Do you think society puts too much pressure on young people to succeed quickly?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "city-change",
+    "cueCard": {
+      "title": "Describe a noticeable change in your city or neighborhood.",
+      "bullets": ["what the change is", "when it took place", "how local residents reacted to it"],
+      "explain": "and explain whether you think this change has been positive overall."
+    },
+    "roundingOff": ["What other improvement would you like to see in your area?"],
+    "part3": [
+      {
+        "theme": "Urban development",
+        "questions": [
+          "What are the biggest challenges rapidly growing cities face today?",
+          "How should urban planners balance preserving historic buildings with constructing modern infrastructure?",
+          "Why do some young professionals choose to move away from megacities to smaller towns?",
+          "How important is citizen feedback before major public construction projects begin?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "important-goal",
+    "cueCard": {
+      "title": "Describe a long-term goal you are currently working toward.",
+      "bullets": [
+        "what the goal is",
+        "why it matters to you",
+        "what concrete steps you are taking to achieve it"
+      ],
+      "explain": "and explain how reaching this goal would change your life."
+    },
+    "roundingOff": ["How long do you expect it will take to reach this goal?"],
+    "part3": [
+      {
+        "theme": "Ambition and planning",
+        "questions": [
+          "Is it better to set strict five-year plans or stay flexible as opportunities change?",
+          "What separates people who achieve ambitious goals from those who give up halfway?",
+          "How do career ambitions today differ from those of our parents' generation?",
+          "Can being overly focused on future goals stop people from appreciating the present?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "outdoor-activity",
+    "cueCard": {
+      "title": "Describe an outdoor activity you enjoyed trying.",
+      "bullets": [
+        "what the activity was and where you did it",
+        "who introduced you to it or joined you",
+        "what made it exciting or relaxing"
+      ],
+      "explain": "and explain whether you would like to do it more often."
+    },
+    "roundingOff": ["Do you prefer outdoor activities in the morning or late afternoon?"],
+    "part3": [
+      {
+        "theme": "Leisure and nature",
+        "questions": [
+          "Why do children today spend less time playing outdoors than children thirty years ago?",
+          "How can city governments encourage residents to spend more time outside?",
+          "Do outdoor sports build different qualities compared to indoor hobbies?",
+          "How does spending time in nature affect people's creativity and stress levels?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meaningful-gift",
+    "cueCard": {
+      "title": "Describe a gift you gave someone that took a lot of thought.",
+      "bullets": [
+        "who you gave it to and why",
+        "how you came up with the idea",
+        "how the person reacted when receiving it"
+      ],
+      "explain": "and explain why giving that gift felt special to you."
+    },
+    "roundingOff": ["Do you think handmade gifts mean more than expensive ones?"],
+    "part3": [
+      {
+        "theme": "Consumerism and generosity",
+        "questions": [
+          "Has gift-giving during holidays become too commercialized in modern society?",
+          "Why do some people prefer giving experiences rather than physical objects?",
+          "Do cultural expectations around gifts vary greatly between countries?",
+          "How can parents teach children to appreciate thoughtfulness rather than price tags?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interesting-conversation",
+    "cueCard": {
+      "title": "Describe an engaging conversation you had with someone you did not know well.",
+      "bullets": [
+        "where and when you met this person",
+        "what you talked about",
+        "why the conversation flowed so well"
+      ],
+      "explain": "and explain what impression this conversation left on you."
+    },
+    "roundingOff": ["Did you stay in touch with that person afterward?"],
+    "part3": [
+      {
+        "theme": "Communication skills",
+        "questions": [
+          "Do you think smartphones have reduced spontaneous conversations between strangers in public?",
+          "What makes someone a genuinely good listener in a discussion?",
+          "How does communicating in person differ from messaging or video calls?",
+          "Why is strong spoken communication increasingly important even in highly technical careers?"
+        ]
+      }
+    ]
+  }
+]

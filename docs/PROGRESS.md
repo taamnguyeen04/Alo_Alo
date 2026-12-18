@@ -15,7 +15,7 @@
 | 4 | Voice Engine client | ✅ Xong | 2026-12-18 |
 | 5 | Chill Room + PiP | ✅ Xong | 2026-12-18 |
 | 6 | Interview Room | ✅ Xong | 2026-12-18 |
-| 7 | IELTS Room | ⬜ Chưa | |
+| 7 | IELTS Room | ✅ Xong | 2026-12-18 |
 | 8 | Lịch sử, tiến bộ, từ vựng | ⬜ Chưa | |
 | 9 | Hoàn thiện | ⬜ Chưa | |
 | 10 | (tuỳ chọn) Chấm phát âm | ⬜ Chưa | |
@@ -110,6 +110,14 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Xây schema Zod (`InterviewConfigSchema`, `QuestionPlanSchema`, `TurnDecisionSchema`, `InterviewReportSchema`), prompts (Phụ lục B.2/C.2) và 3 route `/api/rooms/interview/{plan,turn,evaluate}`.
   - Xây `InterviewController` (giới hạn follow-up theo strictness, lệnh Hint/Skip/Repeat/Slower + nút `"I'm thinking..."`), form cấu hình dùng `useAppForm` (`/dashboard/interview`), phòng phỏng vấn (`/dashboard/interview/session/[id]`), và báo cáo 2 trục Kỹ thuật & Tiếng Anh (`/dashboard/interview/report/[id]`) kèm nút luyện lại câu điểm < 6.
   - Xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test` (19/19 pass), `build` (39 routes) pass.
+
+### GĐ 7 — IELTS Room (2026-12-18)
+- Đã làm:
+  - Biên soạn mới hoàn toàn ngân hàng đề gốc: 22 chủ đề Part 1 (`content/ielts/part1.json`), 16 cue card Part 2 + câu hỏi Part 3 (`content/ielts/part23.json`) và bộ câu thoại giám khảo trung tính (`content/ielts/examiner.json`).
+  - Xây `band.ts` (làm tròn band `.25 → .5`, `.75 → +1`), `test-script.ts` (sinh kịch bản thuần không lặp cue card trong 10 buổi gần nhất), `bank.ts`, prompts Phụ lục B.3/B.4 và schema Phụ lục C.3.
+  - Xây 3 API route (`/api/rooms/ielts/{start,turn,evaluate}`): chấm 4 tiêu chí kèm metric khách quan (WPM, pauses ≥ 1s, Part 2 duration), gắn nhãn low-confidence cho Pronunciation, tính band tổng trong `band.ts`, tự lưu `usefulExpressions` vào bảng `vocab`.
+  - Xây `IeltsController` (Part 1 giới hạn 5 phút, Part 2 chuẩn bị 60s có ghi chú + nói `long-turn` 2:00 cảnh báo khi còn 15s + rounding-off, Part 3 có follow-up trung tính), lobby chọn Full Mock/Part 1/2/3, phòng thi và báo cáo band chi tiết.
+  - Viết unit test `band-and-script.test.ts` (9 files / 22 tests pass), xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test`, `build` (42 routes) pass.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)
