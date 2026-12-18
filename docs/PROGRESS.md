@@ -13,7 +13,7 @@
 | 2 | Lớp AI server (OpenRouter) + Voice Lab | ✅ Xong | 2026-12-18 |
 | 3 | Dữ liệu SQLite + Drizzle, settings, profile | ✅ Xong | 2026-12-18 |
 | 4 | Voice Engine client | ✅ Xong | 2026-12-18 |
-| 5 | Chill Room + PiP | ⬜ Chưa | |
+| 5 | Chill Room + PiP | ✅ Xong | 2026-12-18 |
 | 6 | Interview Room | ⬜ Chưa | |
 | 7 | IELTS Room | ⬜ Chưa | |
 | 8 | Lịch sử, tiến bộ, từ vựng | ⬜ Chưa | |
@@ -94,6 +94,14 @@ Ký hiệu: ⬜ Chưa · 🟡 Đang làm · ✅ Xong · ⏭️ Bỏ qua
   - Viết unit tests (`machine`, `metrics`, `sentence-split` — 8 files / 19 tests pass), xác minh `typecheck`, `lint`, `test`, `build` pass.
 - Quyết định:
   - Dùng `VoiceOrb` dựa trên theme tokens CSS mượt 60fps (không phụ thuộc Three.js/WebGL) để tránh xung đột React 19 và đảm bảo render ổn định cả khi portal sang cửa sổ nổi Document PiP ở GĐ 5.
+
+### GĐ 5 — Chill Room + cửa sổ nổi Document PiP (2026-12-18)
+- Đã làm:
+  - Tạo bộ 40 chủ đề Chill Room (`content/chill/topics.json`), `ChillSummarySchema` (Phụ lục C.1) và prompt Chill/Summary (Phụ lục B.1, chèn `<learner_profile>`).
+  - Xây API quản lý phiên dùng chung: `/api/sessions` (GET/POST), `/api/sessions/[id]` (GET/PATCH/DELETE), `/api/sessions/[id]/turns` (lưu turn, tùy chọn lưu WAV, cộng `speakingMs` + `usage_daily`), và `/api/recordings/[sessionId]/[file]`.
+  - Xây API phòng Chill: `/api/rooms/chill/reply` (kiểm tra giới hạn phút/ngày, stream text) và `/api/rooms/chill/summary` (chấm tóm tắt cuối buổi theo `ChillSummarySchema`, lưu `evaluations`, tự thêm `newWords` vào bảng `vocab`).
+  - Xây `ChillController`, hook `useDocumentPip` (portal UI sang cửa sổ nổi 340×220, copy stylesheet + theme class, fallback trình duyệt không hỗ trợ), `ChillMini`, `TopicPicker` ("Surprise me"), `BusyToggle` (tắt hẳn track micro), `ChillSummaryView`, phím tắt `M`/`P`/`Ctrl+Shift+P`, tự kết thúc sau 5 phút im lặng, và hỗ trợ `?mini=1`.
+  - Xác minh `typecheck`, `lint` (0 errors, 9 warnings cũ), `test` (19/19 pass), `build` (34 routes) pass.
 
 <!-- Mẫu cho mỗi giai đoạn:
 ### GĐ N — Tên (YYYY-MM-DD)

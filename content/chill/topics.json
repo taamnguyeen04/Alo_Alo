@@ -1,0 +1,242 @@
+[
+  {
+    "id": "coffee-ritual",
+    "category": "Daily Life",
+    "title": "Morning coffee & routines",
+    "starter": "Hey! Did you grab a coffee yet today, or are you running on pure willpower?"
+  },
+  {
+    "id": "lunch-ideas",
+    "category": "Daily Life",
+    "title": "What to eat for lunch",
+    "starter": "Quick question: what are you craving for lunch today?"
+  },
+  {
+    "id": "weather-mood",
+    "category": "Daily Life",
+    "title": "Weather & energy levels",
+    "starter": "How is the weather treating you today? Does it make you feel productive or sleepy?"
+  },
+  {
+    "id": "weekend-plans",
+    "category": "Daily Life",
+    "title": "Weekend plans",
+    "starter": "Got anything fun lined up for the weekend, or is it a pure recharge kind of weekend?"
+  },
+  {
+    "id": "sleep-schedule",
+    "category": "Daily Life",
+    "title": "Night owl vs early bird",
+    "starter": "Be honest, did you stay up late again last night?"
+  },
+  {
+    "id": "desk-setup",
+    "category": "Daily Life",
+    "title": "Workspace & desk setup",
+    "starter": "What is one thing on your desk right now that you use every single day?"
+  },
+  {
+    "id": "commute-stories",
+    "category": "Daily Life",
+    "title": "Traffic & getting around",
+    "starter": "Have you had to deal with crazy traffic lately, or have you mostly been staying home?"
+  },
+  {
+    "id": "cooking-fails",
+    "category": "Daily Life",
+    "title": "Cooking & street food",
+    "starter": "Do you prefer cooking at home or grabbing street food when you are busy?"
+  },
+  {
+    "id": "tiny-wins",
+    "category": "Daily Life",
+    "title": "Small wins today",
+    "starter": "Tell me one small win you had today, even if it is super tiny."
+  },
+  {
+    "id": "procrastination",
+    "category": "Daily Life",
+    "title": "Beating procrastination",
+    "starter": "What task have you been putting off the longest this week?"
+  },
+  {
+    "id": "side-projects",
+    "category": "Tech & AI",
+    "title": "Coding side projects",
+    "starter": "Are you tinkering with any cool coding side projects right now?"
+  },
+  {
+    "id": "debugging-life",
+    "category": "Tech & AI",
+    "title": "Weirdest bugs lately",
+    "starter": "Have you run into any annoying bugs today, or has your code been behaving?"
+  },
+  {
+    "id": "ai-news",
+    "category": "Tech & AI",
+    "title": "Latest AI tools & models",
+    "starter": "Have you tried any new AI tool or model lately that actually surprised you?"
+  },
+  {
+    "id": "rag-experiments",
+    "category": "Tech & AI",
+    "title": "Building with LLMs & RAG",
+    "starter": "What part of working with LLMs do you find the most fun right now?"
+  },
+  {
+    "id": "gpu-pain",
+    "category": "Tech & AI",
+    "title": "Training models & hardware",
+    "starter": "If you suddenly got unlimited free GPU credits for a week, what would you train first?"
+  },
+  {
+    "id": "open-source",
+    "category": "Tech & AI",
+    "title": "Favorite dev tools",
+    "starter": "Which developer tool or keyboard shortcut can you simply not live without?"
+  },
+  {
+    "id": "ai-future",
+    "category": "Tech & AI",
+    "title": "AI in everyday life",
+    "starter": "Which boring daily chore do you wish an AI robot could take over tomorrow?"
+  },
+  {
+    "id": "learning-style",
+    "category": "Tech & AI",
+    "title": "How you learn tech fast",
+    "starter": "When you learn a new AI concept, do you read papers, watch videos, or jump straight into code?"
+  },
+  {
+    "id": "prompt-tricks",
+    "category": "Tech & AI",
+    "title": "Working with AI coding agents",
+    "starter": "What is the funniest or smartest thing an AI assistant did for you recently?"
+  },
+  {
+    "id": "tech-burnout",
+    "category": "Tech & AI",
+    "title": "Taking breaks from screens",
+    "starter": "When your brain feels fried from staring at code, how do you usually reset?"
+  },
+  {
+    "id": "movies-shows",
+    "category": "Entertainment",
+    "title": "Movies & TV shows",
+    "starter": "Watched any good movies or series lately that you would recommend?"
+  },
+  {
+    "id": "gaming-talk",
+    "category": "Entertainment",
+    "title": "Video games",
+    "starter": "Have you played any games recently to unwind, or has work kept you away?"
+  },
+  {
+    "id": "music-focus",
+    "category": "Entertainment",
+    "title": "Music while working",
+    "starter": "Do you listen to music when you focus, or do you need total silence?"
+  },
+  {
+    "id": "youtube-rabbit-hole",
+    "category": "Entertainment",
+    "title": "YouTube rabbit holes",
+    "starter": "What is the weirdest YouTube rabbit hole you fell into this week?"
+  },
+  {
+    "id": "anime-manga",
+    "category": "Entertainment",
+    "title": "Anime, comics & stories",
+    "starter": "If you could jump into the world of any movie or game for a day, which one would you pick?"
+  },
+  {
+    "id": "books-podcasts",
+    "category": "Entertainment",
+    "title": "Books & podcasts",
+    "starter": "Are you reading any book or listening to any podcast at the moment?"
+  },
+  {
+    "id": "memes-trends",
+    "category": "Entertainment",
+    "title": "Internet trends",
+    "starter": "Seen anything genuinely funny online today?"
+  },
+  {
+    "id": "nostalgia-tech",
+    "category": "Entertainment",
+    "title": "Old games & childhood tech",
+    "starter": "What was the very first video game or gadget you got obsessed with as a kid?"
+  },
+  {
+    "id": "dream-trip",
+    "category": "Travel & Culture",
+    "title": "Dream travel spots",
+    "starter": "If you could teleport anywhere in the world for a three-day trip, where would you go?"
+  },
+  {
+    "id": "vietnam-gems",
+    "category": "Travel & Culture",
+    "title": "Best spots in Vietnam",
+    "starter": "If a friend visited Vietnam for the first time, which city or dish would you recommend first?"
+  },
+  {
+    "id": "cafe-hopping",
+    "category": "Travel & Culture",
+    "title": "Working from cafes",
+    "starter": "Do you like working from coffee shops, or do you get way more done at home?"
+  },
+  {
+    "id": "language-quirks",
+    "category": "Travel & Culture",
+    "title": "English vs Vietnamese expressions",
+    "starter": "Is there any Vietnamese phrase you always wish had an easy English translation?"
+  },
+  {
+    "id": "solo-vs-group",
+    "category": "Travel & Culture",
+    "title": "Solo travel vs group trips",
+    "starter": "Are you more of a spontaneous traveler or a spreadsheet itinerary planner?"
+  },
+  {
+    "id": "fitness-habits",
+    "category": "Mindset & Habits",
+    "title": "Exercise & staying active",
+    "starter": "Have you managed to sneak in any workout or walk today?"
+  },
+  {
+    "id": "career-goals",
+    "category": "Mindset & Habits",
+    "title": "Dream AI engineering role",
+    "starter": "What kind of AI team or product would you be super excited to work on next?"
+  },
+  {
+    "id": "interview-prep",
+    "category": "Mindset & Habits",
+    "title": "Confidence in English interviews",
+    "starter": "When you explain technical stuff in English, what feels trickiest for you?"
+  },
+  {
+    "id": "weird-hypothetical",
+    "category": "Fun",
+    "title": "Fun hypothetical questions",
+    "starter": "Would you rather speak every human language fluently or master every programming language instantly?"
+  },
+  {
+    "id": "superpower",
+    "category": "Fun",
+    "title": "Pick a daily superpower",
+    "starter": "If you could have one small, practical superpower for everyday life, what would it be?"
+  },
+  {
+    "id": "time-travel",
+    "category": "Fun",
+    "title": "Past vs future visit",
+    "starter": "Would you rather visit the year 2050 for one afternoon or go back ten years to give yourself advice?"
+  },
+  {
+    "id": "unpopular-opinion",
+    "category": "Fun",
+    "title": "Harmless hot takes",
+    "starter": "Hit me with a harmless unpopular opinion you hold about food, movies, or tech."
+  }
+]
